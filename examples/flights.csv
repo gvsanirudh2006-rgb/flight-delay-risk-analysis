@@ -1,0 +1,5 @@
+airline,origin,destination,date,dep,arr,flight_number
+AA,ORD,LGA,2015-12-18,1830,2145,1234
+DL,ATL,MCO,2015-11-03,0700,,
+ZZ,ORD,LGA,2015-12-18,1830,,
+NK,FLL,ORD,2015-12-23,1945,,

@@ -307,5 +307,73 @@
     ],
     "us_airways_rows": 198715,
     "very_early_dep": 284
+  },
+  "model": {
+    "avg_rate_train": 0.20223550669773693,
+    "caught_per_100_delayed": 35.87481998051906,
+    "chosen_model": "Logistic regression",
+    "false_alarms_per_100_warnings": 73.15896541702993,
+    "flagged_share_pct": 23.996227807794146,
+    "lightgbm_trees": 323,
+    "model_b": {
+      "auc": 0.7494883587951491,
+      "avg_precision": 0.5221872268686295,
+      "brier": 0.11699142433964163,
+      "n": 932084,
+      "positive_rate": 0.17953639371558786,
+      "share_prev_status_departed": 60.44637607769256,
+      "share_prev_status_none": 24.289119864733223,
+      "share_prev_status_not_yet": 15.26450405757421
+    },
+    "precision_pct": 26.841034582970067,
+    "rule1_accuracy": 0.8204636062844122,
+    "rule1_auc": 0.5,
+    "rule2_auc": 0.5862968872091096,
+    "rule3_auc": 0.6072029416660417,
+    "rule3_caught_per_100_delayed_same_count": 33.34110180885965,
+    "sample_rows": null,
+    "split_checks": {
+      "Random 20% of flights held out": 0.7130120575831594,
+      "Time split: train Jan-Aug, test Nov-Dec": 0.6238405648941507,
+      "Whole weeks held out (every 6th week)": 0.6762217742718655
+    },
+    "test": {
+      "auc": 0.6269918544956948,
+      "avg_precision": 0.25497486476718906,
+      "brier": 0.14533520201895828,
+      "n": 932084,
+      "positive_rate": 0.17953639371558786
+    },
+    "test_actual_rate": 0.17953639371558786,
+    "test_rows": 932084,
+    "threshold": 0.17221308363912438,
+    "top_features": [
+      "te_origin_hour",
+      "te_airline_hour",
+      "te_flight_number",
+      "days_to_holiday",
+      "te_airline"
+    ],
+    "train_rows": 3836893,
+    "valid_auc_lightgbm": 0.6452753387697461,
+    "valid_auc_logit": 0.6379656103590126,
+    "valid_f1_at_threshold": 0.27568305641552543,
+    "valid_mean_risk": 0.12712810479232955,
+    "valid_median_risk": 0.11830430496220835,
+    "valid_rows": 945031
+  },
+  "model_bands": {
+    "High": {
+      "actual_delay_rate_pct": 25.750864881299663,
+      "flights": 121693
+    },
+    "Low": {
+      "actual_delay_rate_pct": 11.85702329052144,
+      "flights": 297503
+    },
+    "Medium": {
+      "actual_delay_rate_pct": 18.97100182945144,
+      "flights": 146492
+    }
   }
 }

@@ -1,0 +1,4 @@
+design,auc,test_flights,train_flights_used,month_feature
+"Time split: train Jan-Aug, test Nov-Dec",0.6238405648941507,932084,1000000,False
+Whole weeks held out (every 6th week),0.6762217742718655,880278,1000000,True
+Random 20% of flights held out,0.7130120575831594,1142368,1000000,True

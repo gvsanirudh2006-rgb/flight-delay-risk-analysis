@@ -329,12 +329,74 @@ def airports_chart(a):
     _save(fig, "fig12_busiest_airports", top_in=0.8)
 
 
+# ---------------------------------------------------------------- model charts (Nov-Dec test, never used for tuning)
+def model_warning_levels(m):
+    lv = pd.read_csv(T / "model_results_by_level.csv")
+    lv = lv[lv.level.str.startswith("Flag")].reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.9))
+    y = np.arange(len(lv))
+    ax.barh(y + 0.19, lv.caught_pct, height=0.36, color=LATE, label="Delay-risk tool")
+    ax.barh(y - 0.19, lv.rule_airline_hour_caught_pct, height=0.36, color=GREY_LIGHT,
+            label="Simple rule (airline + hour past rate)")
+    for i, r in lv.iterrows():
+        ax.text(r.caught_pct + 0.8, i + 0.19, f"{r.caught_pct:.0f}", va="center", fontsize=12, color=INK)
+        ax.text(r.rule_airline_hour_caught_pct + 0.8, i - 0.19, f"{r.rule_airline_hour_caught_pct:.0f}",
+                va="center", fontsize=12, color=INK_2)
+    ax.set_yticks(y, [f"Warn on {r.flagged_share_pct:.0f}% of flights" for _, r in lv.iterrows()])
+    ax.invert_yaxis()
+    ax.set_xlim(0, lv.caught_pct.max() * 1.25)
+    ax.set_xlabel("Of every 100 delayed flights, how many were warned about")
+    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1 - 1.12 / 3.9), bbox_transform=fig.transFigure, ncol=2,
+              frameon=False, fontsize=12, handlelength=1.2, columnspacing=1.2, borderaxespad=0)
+    gain = lv.caught_pct - lv.rule_airline_hour_caught_pct
+    _title(fig, f"The tool catches {gain.min():.0f}-{gain.max():.0f} more delayed flights per 100 than the simple rule",
+           "Nov-Dec 2015 test months; both warn on the same number of flights")
+    _save(fig, "fig13_model_warning_levels", top_in=1.15)
+
+
+def model_calibration(m):
+    c = pd.read_csv(T / "model_calibration_test.csv")
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.2))
+    top = max(c.mean_predicted.max(), c.actual_rate.max()) * 100 * 1.1
+    ax.plot([0, top], [0, top], color=GREY, lw=1, ls="--")
+    ax.text(top * 0.62, top * 0.50, "dashed line: perfect match", ha="left", va="top", fontsize=12, color=INK_2)
+    ax.plot(c.mean_predicted * 100, c.actual_rate * 100, color=LATE, lw=2, marker="o", ms=8)
+    ax.set_xlim(0, top), ax.set_ylim(0, top)
+    ax.set_xlabel("Predicted chance of delay (%), ten equal groups of flights")
+    ax.set_ylabel("Share actually delayed (%)")
+    gap = 100 * (m["test_actual_rate"] - m["valid_mean_risk"])
+    _title(fig, f"Ranking holds, but Nov-Dec ran {gap:.0f} points later than predicted",
+           f"Calibrated on Sep-Oct (average risk {100 * m['valid_mean_risk']:.0f}%); "
+           f"Nov-Dec actual rate {100 * m['test_actual_rate']:.0f}%")
+    _save(fig, "fig14_model_calibration", top_in=0.8)
+
+
+def model_bands(m):
+    b = pd.read_csv(T / "risk_band_outcomes_test.csv").set_index("band").loc[["Low", "Medium", "High"]].reset_index()
+    fig, ax = plt.subplots(figsize=(WIDTH, 3.0))
+    colours = [GREY_LIGHT, LATE_LIGHT, LATE]
+    ax.barh(b.band, b.actual_delay_rate_pct, color=colours, height=0.6)
+    for i, r in b.iterrows():
+        ax.text(r.actual_delay_rate_pct + 0.4, i, f"{r.actual_delay_rate_pct:.0f}% late  ({r.flights / 1000:.0f}k flights)",
+                va="center", fontsize=12, color=INK)
+    ax.set_xlim(0, b.actual_delay_rate_pct.max() * 1.6)
+    ax.set_xlabel("Share of flights that arrived 15+ minutes late (%)")
+    ratio = b.actual_delay_rate_pct.iloc[-1] / b.actual_delay_rate_pct.iloc[0]
+    _title(fig, f"High-risk flights were late {ratio:.1f} times as often as low-risk flights",
+           f"Nov-Dec 2015 flights that ran 20+ times; average {100 * m['test_actual_rate']:.0f}% late")
+    _save(fig, "fig15_model_bands", top_in=0.8)
+
+
 def run():
     a = metrics.load()["analysis"]
     for fn in [airline_month_heatmap, weekday_hour_heatmap, hour_profile, month_profile, airline_adjusted,
                cause_share, cancellations_by_month, knock_on, turn_time, recovery_by_distance, top_routes,
                airports_chart]:
         fn(a)
+    m = metrics.load().get("model")
+    if m:
+        for fn in [model_warning_levels, model_calibration, model_bands]:
+            fn(m)
     print(f"[charts] {len(list(F.glob('fig*.png')))} figures in outputs/figures")
 
 
