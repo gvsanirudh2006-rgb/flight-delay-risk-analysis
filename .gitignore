@@ -1,0 +1,11 @@
+# raw data and the private brief are never committed
+data/raw/*
+!data/raw/README.md
+brief.txt
+MY_STEPS.md
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+cache/
+*.log
