@@ -1,0 +1,6 @@
+IATA_CODE,fix_type,LATITUDE,LONGITUDE,source_name,source_url,source_airport_name,source_latitude,source_longitude
+ECP,fill missing,30.357106,-85.795414,OurAirports (public domain),https://davidmegginson.github.io/ourairports-data/airports.csv,Northwest Florida Beaches International Airport,30.357106,-85.795414
+PBG,fill missing,44.650902,-73.468102,OurAirports (public domain),https://davidmegginson.github.io/ourairports-data/airports.csv,Plattsburgh International Airport,44.650902,-73.468102
+UST,fill missing,29.9592,-81.339798,OurAirports (public domain),https://davidmegginson.github.io/ourairports-data/airports.csv,Northeast Florida Regional Airport,29.9592,-81.339798
+GUM,flip longitude sign,13.48345,144.79598,OurAirports (public domain),https://davidmegginson.github.io/ourairports-data/airports.csv,Antonio B. Won Pat International Airport,13.485,144.797282
+PPG,flip latitude sign,-14.33102,-170.71053,OurAirports (public domain),https://davidmegginson.github.io/ourairports-data/airports.csv,Pago Pago International Airport,-14.331,-170.710007

@@ -1,0 +1,5 @@
+status,flights,blank_tail_number,blank_departure_time,blank_departure_delay,blank_arrival_time,blank_arrival_delay,blank_elapsed_time,blank_scheduled_time,blank_cancellation_reason,blank_air_system_delay,blank_security_delay,blank_airline_delay,blank_late_aircraft_delay,blank_weather_delay
+1 Cancelled,89884,14721,86153,86153,89884,89884,89884,5,0,89884,89884,89884,89884,89884
+2 Diverted,15187,0,0,0,2629,15187,15187,1,15187,15187,15187,15187,15187,15187
+3 Delayed 15+ min,1063439,0,0,0,0,0,0,0,1063439,0,0,0,0,0
+4 Under 15 min late,4650569,0,0,0,0,0,0,0,4650569,4650569,4650569,4650569,4650569,4650569

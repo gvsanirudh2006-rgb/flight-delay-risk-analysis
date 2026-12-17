@@ -1,0 +1,308 @@
+numeric_code,iata_code,method,confidence,evidence,agreement,bts_description,bts_check
+10135,ABE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,132 of 132 matched flights agree (100.0%),1.0,"Allentown/Bethlehem/Easton, PA: Lehigh Valley International",confirmed
+10136,ABI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,402 of 402 matched flights agree (100.0%),1.0,"Abilene, TX: Abilene Regional",confirmed
+10140,ABQ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,087 of 3,087 matched flights agree (100.0%)",1.0,"Albuquerque, NM: Albuquerque International Sunport",confirmed
+10141,ABR,exact distance to identified airports on routes flown in other months,high,"142 of 142 October flight-ends fit (100%); routes: MSP 257 mi; only candidate (also fits: IMT, already identified by voting)",,"Aberdeen, SD: Aberdeen Regional",confirmed
+10146,ABY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,81 of 81 matched flights agree (100.0%),1.0,"Albany, GA: Southwest Georgia Regional",confirmed
+10154,ACK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,51 of 51 matched flights agree (100.0%),1.0,"Nantucket, MA: Nantucket Memorial",confirmed
+10155,ACT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,293 of 293 matched flights agree (100.0%),1.0,"Waco, TX: Waco Regional",confirmed
+10157,ACV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,216 of 216 matched flights agree (100.0%),1.0,"Arcata/Eureka, CA: California Redwood Coast Humboldt County",confirmed
+10158,ACY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,496 of 496 matched flights agree (100.0%),1.0,"Atlantic City, NJ: Atlantic City International",confirmed
+10165,ADK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,17 of 17 matched flights agree (100.0%),1.0,"Adak Island, AK: Adak",confirmed
+10170,ADQ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,62 of 62 matched flights agree (100.0%),1.0,"Kodiak, AK: Kodiak Airport",confirmed
+10185,AEX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,468 of 468 matched flights agree (100.0%),1.0,"Alexandria, LA: Alexandria International",confirmed
+10208,AGS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,159 of 159 matched flights agree (100.0%),1.0,"Augusta, GA: Augusta Regional at Bush Field",confirmed
+10257,ALB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,075 of 1,075 matched flights agree (100.0%)",1.0,"Albany, NY: Albany International",confirmed
+10268,ALO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,107 of 107 matched flights agree (100.0%),1.0,"Waterloo, IA: Waterloo Regional",confirmed
+10279,AMA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,572 of 572 matched flights agree (100.0%),1.0,"Amarillo, TX: Rick Husband Amarillo International",confirmed
+10299,ANC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,177 of 2,177 matched flights agree (100.0%)",1.0,"Anchorage, AK: Ted Stevens Anchorage International",confirmed
+10333,APN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,24 of 24 matched flights agree (100.0%),1.0,"Alpena, MI: Alpena County Regional",confirmed
+10372,ASE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,115 of 115 matched flights agree (100.0%),1.0,"Aspen, CO: Aspen Pitkin County Sardy Field",confirmed
+10397,ATL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"31,613 of 31,642 matched flights agree (99.9%)",0.9990834966184186,"Atlanta, GA: Hartsfield-Jackson Atlanta International",confirmed
+10408,ATW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,269 of 269 matched flights agree (100.0%),1.0,"Appleton, WI: Appleton International",confirmed
+10423,AUS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"6,668 of 6,668 matched flights agree (100.0%)",1.0,"Austin, TX: Austin - Bergstrom International",confirmed
+10431,AVL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,277 of 277 matched flights agree (100.0%),1.0,"Asheville, NC: Asheville Regional",confirmed
+10434,AVP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,150 of 150 matched flights agree (100.0%),1.0,"Scranton/Wilkes-Barre, PA: Wilkes Barre Scranton International",confirmed
+10469,AZO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,238 of 238 matched flights agree (100.0%),1.0,"Kalamazoo, MI: Kalamazoo/Battle Creek International",confirmed
+10529,BDL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,544 of 2,544 matched flights agree (100.0%)",1.0,"Hartford, CT: Bradley International",confirmed
+10551,BET,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,168 of 168 matched flights agree (100.0%),1.0,"Bethel, AK: Bethel Airport",confirmed
+10561,BFL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,361 of 361 matched flights agree (100.0%),1.0,"Bakersfield, CA: Meadows Field",confirmed
+10577,BGM,exact distance to identified airports on routes flown in other months,high,123 of 123 October flight-ends fit (100%); routes: DTW 378 mi; only candidate,,"Binghamton, NY: Greater Binghamton/Edwin A. Link Field",confirmed
+10581,BGR,exact distance to identified airports on routes flown in other months,high,52 of 53 October flight-ends fit (98%); routes: DTW 750 mi; EWR 393 mi; LGA 378 mi; only candidate,,"Bangor, ME: Bangor International",confirmed
+10599,BHM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,561 of 1,561 matched flights agree (100.0%)",1.0,"Birmingham, AL: Birmingham-Shuttlesworth International",confirmed
+10620,BIL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,293 of 293 matched flights agree (100.0%),1.0,"Billings, MT: Billings Logan International",confirmed
+10627,BIS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,404 of 404 matched flights agree (100.0%),1.0,"Bismarck/Mandan, ND: Bismarck Municipal",confirmed
+10631,BJI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,115 of 115 matched flights agree (100.0%),1.0,"Bemidji, MN: Bemidji Regional",confirmed
+10666,BLI,exact distance to identified airports on routes flown in other months,medium,1 of 1 October flight-ends fit (100%); routes: SEA 93 mi; only candidate,,"Bellingham, WA: Bellingham International",confirmed
+10685,BMI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,388 of 388 matched flights agree (100.0%),1.0,"Bloomington/Normal, IL: Central Il Regional Airport at Bloomington",confirmed
+10693,BNA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"7,670 of 7,670 matched flights agree (100.0%)",1.0,"Nashville, TN: Nashville International",confirmed
+10713,BOI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,541 of 1,541 matched flights agree (100.0%)",1.0,"Boise, ID: Boise Air Terminal",confirmed
+10721,BOS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"18,124 of 18,125 matched flights agree (100.0%)",0.9999448275862068,"Boston, MA: Logan International",confirmed
+10728,BPT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,169 of 169 matched flights agree (100.0%),1.0,"Beaumont/Port Arthur, TX: Jack Brooks Regional",confirmed
+10731,BQK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,81 of 81 matched flights agree (100.0%),1.0,"Brunswick, GA: Brunswick Golden Isles",confirmed
+10732,BQN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,173 of 173 matched flights agree (100.0%),1.0,"Aguadilla, PR: Rafael Hernandez",confirmed
+10739,BRD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,53 of 53 matched flights agree (100.0%),1.0,"Brainerd, MN: Brainerd Lakes Regional",confirmed
+10747,BRO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,368 of 368 matched flights agree (100.0%),1.0,"Brownsville, TX: Brownsville South Padre Island International",confirmed
+10754,BRW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,162 of 162 matched flights agree (100.0%),1.0,"Barrow, AK: Wiley Post/Will Rogers Memorial",confirmed
+10779,BTM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,53 of 53 matched flights agree (100.0%),1.0,"Butte, MT: Bert Mooney",confirmed
+10781,BTR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,039 of 1,039 matched flights agree (100.0%)",1.0,"Baton Rouge, LA: Baton Rouge Metropolitan/Ryan Field",confirmed
+10785,BTV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,466 of 466 matched flights agree (100.0%),1.0,"Burlington, VT: Patrick Leahy Burlington International",confirmed
+10792,BUF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,469 of 2,478 matched flights agree (99.6%)",0.9963680387409201,"Buffalo, NY: Buffalo Niagara International",confirmed
+10800,BUR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,270 of 3,270 matched flights agree (100.0%)",1.0,"Burbank, CA: Bob Hope",confirmed
+10821,BWI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"14,202 of 14,202 matched flights agree (100.0%)",1.0,"Baltimore, MD: Baltimore/Washington International Thurgood Marshall",confirmed
+10849,BZN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,395 of 395 matched flights agree (100.0%),1.0,"Bozeman, MT: Bozeman Yellowstone International",confirmed
+10868,CAE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,366 of 366 matched flights agree (100.0%),1.0,"Columbia, SC: Columbia Metropolitan",confirmed
+10874,CAK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,737 of 737 matched flights agree (100.0%),1.0,"Akron, OH: Akron-Canton Regional",confirmed
+10918,CDC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,104 of 104 matched flights agree (100.0%),1.0,"Cedar City, UT: Cedar City Regional",confirmed
+10926,CDV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Cordova, AK: Merle K Mudhole Smith",confirmed
+10980,CHA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,232 of 232 matched flights agree (100.0%),1.0,"Chattanooga, TN: Lovell Field",confirmed
+10990,CHO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,253 of 253 matched flights agree (100.0%),1.0,"Charlottesville, VA: Charlottesville Albemarle",confirmed
+10994,CHS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,784 of 1,784 matched flights agree (100.0%)",1.0,"Charleston, SC: Charleston AFB/International",confirmed
+11003,CID,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,701 of 701 matched flights agree (100.0%),1.0,"Cedar Rapids/Iowa City, IA: The Eastern Iowa",confirmed
+11013,CIU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,81 of 81 matched flights agree (100.0%),1.0,"Sault Ste. Marie, MI: Chippewa County International",confirmed
+11042,CLE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"5,325 of 5,325 matched flights agree (100.0%)",1.0,"Cleveland, OH: Cleveland-Hopkins International",confirmed
+11049,CLL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,444 of 444 matched flights agree (100.0%),1.0,"College Station/Bryan, TX: Easterwood Field",confirmed
+11057,CLT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"17,940 of 17,940 matched flights agree (100.0%)",1.0,"Charlotte, NC: Charlotte Douglas International",confirmed
+11066,CMH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,615 of 3,615 matched flights agree (100.0%)",1.0,"Columbus, OH: John Glenn Columbus International",confirmed
+11067,CMI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,412 of 412 matched flights agree (100.0%),1.0,"Champaign/Urbana, IL: University of Illinois/Willard",confirmed
+11076,CMX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,74 of 74 matched flights agree (100.0%),1.0,"Hancock/Houghton, MI: Houghton County Memorial",confirmed
+11097,COD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,62 of 62 matched flights agree (100.0%),1.0,"Cody, WY: Yellowstone Regional",confirmed
+11109,COS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,079 of 1,079 matched flights agree (100.0%)",1.0,"Colorado Springs, CO: City of Colorado Springs Municipal",confirmed
+11111,COU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,246 of 246 matched flights agree (100.0%),1.0,"Columbia, MO: Columbia Regional",confirmed
+11122,CPR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,209 of 209 matched flights agree (100.0%),1.0,"Casper, WY: Casper/Natrona County International",confirmed
+11140,CRP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,683 of 683 matched flights agree (100.0%),1.0,"Corpus Christi, TX: Corpus Christi International",confirmed
+11146,CRW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,230 of 230 matched flights agree (100.0%),1.0,"Charleston/Dunbar, WV: West Virginia International Yeager",confirmed
+11150,CSG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,31 of 31 matched flights agree (100.0%),1.0,"Columbus, GA: Columbus Airport",confirmed
+11193,CVG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,260 of 2,260 matched flights agree (100.0%)",1.0,"Cincinnati, OH: Cincinnati/Northern Kentucky International",confirmed
+11203,CWA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,166 of 166 matched flights agree (100.0%),1.0,"Mosinee, WI: Central Wisconsin",confirmed
+11252,DAB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,88 of 88 matched flights agree (100.0%),1.0,"Daytona Beach, FL: Daytona Beach International",confirmed
+11259,DAL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"10,592 of 10,596 matched flights agree (100.0%)",0.9996224990562477,"Dallas, TX: Dallas Love Field",confirmed
+11267,DAY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,140 of 1,140 matched flights agree (100.0%)",1.0,"Dayton, OH: James M Cox/Dayton International",confirmed
+11274,DBQ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,174 of 174 matched flights agree (100.0%),1.0,"Dubuque, IA: Dubuque Regional",confirmed
+11278,DCA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"12,003 of 12,034 matched flights agree (99.7%)",0.9974239654312781,"Washington, DC: Ronald Reagan Washington National",confirmed
+11292,DEN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"32,470 of 32,474 matched flights agree (100.0%)",0.9998768245365524,"Denver, CO: Denver International",confirmed
+11298,DFW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"40,769 of 40,769 matched flights agree (100.0%)",1.0,"Dallas/Fort Worth, TX: Dallas/Fort Worth International",confirmed
+11308,DHN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,165 of 165 matched flights agree (100.0%),1.0,"Dothan, AL: Dothan Regional",confirmed
+11315,DIK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,30 of 30 matched flights agree (100.0%),1.0,"Dickinson, ND: Dickinson - Theodore Roosevelt Regional",confirmed
+11337,DLH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,224 of 224 matched flights agree (100.0%),1.0,"Duluth, MN: Duluth International",confirmed
+11413,DRO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,354 of 354 matched flights agree (100.0%),1.0,"Durango, CO: Durango La Plata County",confirmed
+11423,DSM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,141 of 1,141 matched flights agree (100.0%)",1.0,"Des Moines, IA: Des Moines International",confirmed
+11433,DTW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"7,331 of 7,331 matched flights agree (100.0%)",1.0,"Detroit, MI: Detroit Metro Wayne County",confirmed
+11447,DVL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,95 of 95 matched flights agree (100.0%),1.0,"Devils Lake, ND: Devils Lake Regional",confirmed
+11471,EAU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,27 of 27 matched flights agree (100.0%),1.0,"Eau Claire, WI: Chippewa Valley Regional",confirmed
+11481,ECP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,475 of 475 matched flights agree (100.0%),1.0,"Panama City, FL: Northwest Florida Beaches International",confirmed
+11503,EGE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,7 of 7 matched flights agree (100.0%),1.0,"Eagle, CO: Eagle County Regional",confirmed
+11525,EKO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,102 of 102 matched flights agree (100.0%),1.0,"Elko, NV: Elko Regional",confirmed
+11537,ELM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,172 of 172 matched flights agree (100.0%),1.0,"Elmira/Corning, NY: Elmira/Corning Regional",confirmed
+11540,ELP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,903 of 1,903 matched flights agree (100.0%)",1.0,"El Paso, TX: El Paso International",confirmed
+11577,ERI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,114 of 114 matched flights agree (100.0%),1.0,"Erie, PA: Erie International/Tom Ridge Field",confirmed
+11587,ESC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,48 of 48 matched flights agree (100.0%),1.0,"Escanaba, MI: Delta County",confirmed
+11603,EUG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,606 of 606 matched flights agree (100.0%),1.0,"Eugene, OR: Mahlon Sweet Field",confirmed
+11612,EVV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,491 of 491 matched flights agree (100.0%),1.0,"Evansville, IN: Evansville Regional",confirmed
+11617,EWN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,31 of 31 matched flights agree (100.0%),1.0,"New Bern/Morehead/Beaufort, NC: Coastal Carolina Regional",confirmed
+11618,EWR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"16,917 of 16,926 matched flights agree (99.9%)",0.999468273661822,"Newark, NJ: Newark Liberty International",confirmed
+11624,EYW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,88 of 88 matched flights agree (100.0%),1.0,"Key West, FL: Key West International",confirmed
+11630,FAI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,353 of 353 matched flights agree (100.0%),1.0,"Fairbanks, AK: Fairbanks International",confirmed
+11637,FAR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,653 of 653 matched flights agree (100.0%),1.0,"Fargo, ND: Hector International",confirmed
+11638,FAT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,245 of 1,245 matched flights agree (100.0%)",1.0,"Fresno, CA: Fresno Yosemite International",confirmed
+11641,FAY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,119 of 119 matched flights agree (100.0%),1.0,"Fayetteville, NC: Fayetteville Regional/Grannis Field",confirmed
+11648,FCA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,216 of 216 matched flights agree (100.0%),1.0,"Kalispell, MT: Glacier Park International",confirmed
+11695,FLG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,261 of 261 matched flights agree (100.0%),1.0,"Flagstaff, AZ: Flagstaff Pulliam",confirmed
+11697,FLL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"10,025 of 10,025 matched flights agree (100.0%)",1.0,"Fort Lauderdale, FL: Fort Lauderdale-Hollywood International",confirmed
+11721,FNT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,606 of 606 matched flights agree (100.0%),1.0,"Flint, MI: Bishop International",confirmed
+11775,FSD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,627 of 627 matched flights agree (100.0%),1.0,"Sioux Falls, SD: Joe Foss Field",confirmed
+11778,FSM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,295 of 295 matched flights agree (100.0%),1.0,"Fort Smith, AR: Fort Smith Regional",confirmed
+11823,FWA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,548 of 548 matched flights agree (100.0%),1.0,"Fort Wayne, IN: Fort Wayne International",confirmed
+11865,GCC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,167 of 167 matched flights agree (100.0%),1.0,"Gillette, WY: Northeast Wyoming Regional",confirmed
+11867,GCK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Garden City, KS: Garden City Regional",confirmed
+11884,GEG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,232 of 1,232 matched flights agree (100.0%)",1.0,"Spokane, WA: Spokane International",confirmed
+11898,GFK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,25 of 25 matched flights agree (100.0%),1.0,"Grand Forks, ND: Grand Forks International",confirmed
+11905,GGG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,119 of 119 matched flights agree (100.0%),1.0,"Longview, TX: East Texas Regional",confirmed
+11921,GJT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,387 of 387 matched flights agree (100.0%),1.0,"Grand Junction, CO: Grand Junction Regional",confirmed
+11953,GNV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,160 of 160 matched flights agree (100.0%),1.0,"Gainesville, FL: Gainesville Regional",confirmed
+11973,GPT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,420 of 420 matched flights agree (100.0%),1.0,"Gulfport/Biloxi, MS: Gulfport-Biloxi International",confirmed
+11977,GRB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,634 of 634 matched flights agree (100.0%),1.0,"Green Bay, WI: Green Bay Austin Straubel International",confirmed
+11980,GRI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,114 of 114 matched flights agree (100.0%),1.0,"Grand Island, NE: Central Nebraska Regional",confirmed
+11982,GRK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,645 of 645 matched flights agree (100.0%),1.0,"Killeen, TX: Robert Gray AAF",confirmed
+11986,GRR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,079 of 1,079 matched flights agree (100.0%)",1.0,"Grand Rapids, MI: Gerald R. Ford International",confirmed
+11995,GSO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,704 of 704 matched flights agree (100.0%),1.0,"Greensboro/High Point, NC: Piedmont Triad International",confirmed
+11996,GSP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,799 of 799 matched flights agree (100.0%),1.0,"Greer, SC: Greenville-Spartanburg International",confirmed
+12003,GTF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,315 of 315 matched flights agree (100.0%),1.0,"Great Falls, MT: Great Falls International",confirmed
+12007,GTR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,76 of 76 matched flights agree (100.0%),1.0,"Columbus, MS: Golden Triangle Regional",confirmed
+12016,GUM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,55 of 55 matched flights agree (100.0%),1.0,"Guam, TT: Guam International",confirmed
+12094,HDN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,40 of 40 matched flights agree (100.0%),1.0,"Hayden, CO: Yampa Valley",confirmed
+12129,HIB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,62 of 62 matched flights agree (100.0%),1.0,"Hibbing, MN: Range Regional",confirmed
+12156,HLN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,107 of 107 matched flights agree (100.0%),1.0,"Helena, MT: Helena Regional",confirmed
+12173,HNL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"6,927 of 6,927 matched flights agree (100.0%)",1.0,"Honolulu, HI: Daniel K Inouye International",confirmed
+12177,HOB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,99 of 99 matched flights agree (100.0%),1.0,"Hobbs, NM: Lea County Regional",confirmed
+12191,HOU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"8,437 of 8,441 matched flights agree (100.0%)",0.9995261224973344,"Houston, TX: William P Hobby",confirmed
+12197,HPN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,232 of 1,232 matched flights agree (100.0%)",1.0,"White Plains, NY: Westchester County",confirmed
+12206,HRL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,550 of 550 matched flights agree (100.0%),1.0,"Harlingen/San Benito, TX: Valley International",confirmed
+12217,HSV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,322 of 322 matched flights agree (100.0%),1.0,"Huntsville, AL: Huntsville International-Carl T Jones Field",confirmed
+12255,HYS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,106 of 106 matched flights agree (100.0%),1.0,"Hays, KS: Hays Regional",confirmed
+12264,IAD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"4,800 of 4,800 matched flights agree (100.0%)",1.0,"Washington, DC: Washington Dulles International",confirmed
+12265,IAG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,44 of 44 matched flights agree (100.0%),1.0,"Niagara Falls, NY: Niagara Falls International",confirmed
+12266,IAH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"23,565 of 23,565 matched flights agree (100.0%)",1.0,"Houston, TX: George Bush Intercontinental/Houston",confirmed
+12278,ICT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,100 of 1,100 matched flights agree (100.0%)",1.0,"Wichita, KS: Wichita Dwight D Eisenhower National",confirmed
+12280,IDA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,296 of 296 matched flights agree (100.0%),1.0,"Idaho Falls, ID: Idaho Falls Regional",confirmed
+12323,ILM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,220 of 220 matched flights agree (100.0%),1.0,"Wilmington, NC: Wilmington International",confirmed
+12335,IMT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,53 of 53 matched flights agree (100.0%),1.0,"Iron Mountain/Kingsfd, MI: Ford",confirmed
+12339,IND,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,966 of 3,966 matched flights agree (100.0%)",1.0,"Indianapolis, IN: Indianapolis International",confirmed
+12343,INL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,31 of 31 matched flights agree (100.0%),1.0,"International Falls, MN: Falls International Einarson Field",confirmed
+12389,ISN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,303 of 303 matched flights agree (100.0%),1.0,"Williston, ND: Sloulin Field International",confirmed
+12391,ISP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,676 of 676 matched flights agree (100.0%),1.0,"Islip, NY: Long Island MacArthur",confirmed
+12402,ITO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,002 of 1,002 matched flights agree (100.0%)",1.0,"Hilo, HI: Hilo International",confirmed
+12441,JAC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,243 of 243 matched flights agree (100.0%),1.0,"Jackson, WY: Jackson Hole",confirmed
+12448,JAN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,008 of 1,008 matched flights agree (100.0%)",1.0,"Jackson/Vicksburg, MS: Jackson Medgar Wiley Evers International",confirmed
+12451,JAX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,727 of 2,754 matched flights agree (99.0%)",0.9901960784313726,"Jacksonville, FL: Jacksonville International",confirmed
+12478,JFK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"13,030 of 13,030 matched flights agree (100.0%)",1.0,"New York, NY: John F. Kennedy International",confirmed
+12511,JLN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,116 of 116 matched flights agree (100.0%),1.0,"Joplin, MO: Joplin Regional",confirmed
+12519,JMS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,148 of 148 matched flights agree (100.0%),1.0,"Jamestown, ND: Jamestown Regional",confirmed
+12523,JNU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,590 of 590 matched flights agree (100.0%),1.0,"Juneau, AK: Juneau International",confirmed
+12758,KOA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,763 of 1,763 matched flights agree (100.0%)",1.0,"Kona, HI: Ellison Onizuka Kona International at Keahole",confirmed
+12819,KTN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,372 of 372 matched flights agree (100.0%),1.0,"Ketchikan, AK: Ketchikan International",confirmed
+12884,LAN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,173 of 173 matched flights agree (100.0%),1.0,"Lansing, MI: Capital Region International",confirmed
+12888,LAR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,105 of 105 matched flights agree (100.0%),1.0,"Laramie, WY: Laramie Regional",confirmed
+12889,LAS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"22,108 of 22,108 matched flights agree (100.0%)",1.0,"Las Vegas, NV: Harry Reid International",confirmed
+12891,LAW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,242 of 242 matched flights agree (100.0%),1.0,"Lawton/Fort Sill, OK: Lawton-Fort Sill Regional",confirmed
+12892,LAX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"29,106 of 29,114 matched flights agree (100.0%)",0.9997252181081266,"Los Angeles, CA: Los Angeles International",confirmed
+12896,LBB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,847 of 847 matched flights agree (100.0%),1.0,"Lubbock, TX: Lubbock Preston Smith International",confirmed
+12898,LBE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,234 of 234 matched flights agree (100.0%),1.0,"Latrobe, PA: Arnold Palmer Regional",confirmed
+12915,LCH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,387 of 387 matched flights agree (100.0%),1.0,"Lake Charles, LA: Lake Charles Regional",confirmed
+12945,LEX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,544 of 544 matched flights agree (100.0%),1.0,"Lexington, KY: Blue Grass",confirmed
+12951,LFT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,647 of 647 matched flights agree (100.0%),1.0,"Lafayette, LA: Lafayette Regional Paul Fournet Field",confirmed
+12953,LGA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"13,107 of 13,139 matched flights agree (99.8%)",0.9975645026257706,"New York, NY: LaGuardia",confirmed
+12954,LGB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,414 of 1,414 matched flights agree (100.0%)",1.0,"Long Beach, CA: Long Beach Airport",confirmed
+12982,LIH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,649 of 1,649 matched flights agree (100.0%)",1.0,"Lihue, HI: Lihue Airport",confirmed
+12992,LIT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,704 of 1,704 matched flights agree (100.0%)",1.0,"Little Rock, AR: Bill and Hillary Clinton Nat Adams Field",confirmed
+13029,LNK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,360 of 360 matched flights agree (100.0%),1.0,"Lincoln, NE: Lincoln Airport",confirmed
+13061,LRD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,401 of 401 matched flights agree (100.0%),1.0,"Laredo, TX: Laredo International",confirmed
+13076,LSE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,196 of 196 matched flights agree (100.0%),1.0,"La Crosse, WI: La Crosse Regional",confirmed
+13127,LWS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,96 of 96 matched flights agree (100.0%),1.0,"Lewiston, ID: Lewiston Nez Perce County",confirmed
+13158,MAF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,076 of 1,077 matched flights agree (99.9%)",0.9990714948932219,"Midland/Odessa, TX: Midland International Air and Space Port",confirmed
+13184,MBS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,174 of 174 matched flights agree (100.0%),1.0,"Saginaw/Bay City/Midland, MI: MBS International",confirmed
+13198,MCI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"5,903 of 5,903 matched flights agree (100.0%)",1.0,"Kansas City, MO: Kansas City International",confirmed
+13204,MCO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"15,407 of 15,407 matched flights agree (100.0%)",1.0,"Orlando, FL: Orlando International",confirmed
+13230,MDT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,361 of 361 matched flights agree (100.0%),1.0,"Harrisburg, PA: Harrisburg International",confirmed
+13232,MDW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"13,399 of 13,399 matched flights agree (100.0%)",1.0,"Chicago, IL: Chicago Midway International",confirmed
+13241,MEI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,168 of 168 matched flights agree (100.0%),1.0,"Meridian, MS: Key Field",confirmed
+13244,MEM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,275 of 2,275 matched flights agree (100.0%)",1.0,"Memphis, TN: Memphis International",confirmed
+13256,MFE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,393 of 393 matched flights agree (100.0%),1.0,"Mission/McAllen/Edinburg, TX: McAllen International",confirmed
+13264,MFR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,427 of 427 matched flights agree (100.0%),1.0,"Medford, OR: Rogue Valley International - Medford",confirmed
+13277,MGM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,197 of 198 matched flights agree (99.5%),0.9949494949494949,"Montgomery, AL: Montgomery Regional",confirmed
+13290,MHK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,302 of 302 matched flights agree (100.0%),1.0,"Manhattan/Ft. Riley, KS: Manhattan Regional",confirmed
+13296,MHT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,996 of 996 matched flights agree (100.0%),1.0,"Manchester, NH: Manchester Boston Regional",confirmed
+13303,MIA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"10,690 of 10,690 matched flights agree (100.0%)",1.0,"Miami, FL: Miami International",confirmed
+13342,MKE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"4,136 of 4,136 matched flights agree (100.0%)",1.0,"Milwaukee, WI: General Mitchell International",confirmed
+13344,MKG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Muskegon, MI: Muskegon County",confirmed
+13360,MLB,exact distance to identified airports on routes flown in other months,high,232 of 232 October flight-ends fit (100%); routes: ATL 442 mi; only candidate,,"Melbourne, FL: Melbourne Orlando International",confirmed
+13367,MLI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,452 of 452 matched flights agree (100.0%),1.0,"Moline, IL: Quad Cities International",confirmed
+13377,MLU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,373 of 373 matched flights agree (100.0%),1.0,"Monroe, LA: Monroe Regional",confirmed
+13422,MOB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,506 of 506 matched flights agree (100.0%),1.0,"Mobile, AL: Mobile Regional",confirmed
+13433,MOT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,276 of 276 matched flights agree (100.0%),1.0,"Minot, ND: Minot International",confirmed
+13459,MQT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,52 of 52 matched flights agree (100.0%),1.0,"Marquette, MI: Marquette Sawyer Regional",confirmed
+13476,MRY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,477 of 477 matched flights agree (100.0%),1.0,"Monterey, CA: Monterey Regional",confirmed
+13485,MSN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,959 of 959 matched flights agree (100.0%),1.0,"Madison, WI: Dane County Regional-Truax Field",confirmed
+13486,MSO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,126 of 126 matched flights agree (100.0%),1.0,"Missoula, MT: Missoula Montana",confirmed
+13487,MSP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"8,720 of 8,720 matched flights agree (100.0%)",1.0,"Minneapolis, MN: Minneapolis-St Paul International",confirmed
+13495,MSY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"6,353 of 6,353 matched flights agree (100.0%)",1.0,"New Orleans, LA: Louis Armstrong New Orleans International",confirmed
+13502,MTJ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,13 of 13 matched flights agree (100.0%),1.0,"Montrose/Delta, CO: Montrose Regional",confirmed
+13541,MVY,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,22 of 22 matched flights agree (100.0%),1.0,"Martha's Vineyard, MA: Martha's Vineyard Airport",confirmed
+13577,MYR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,666 of 666 matched flights agree (100.0%),1.0,"Myrtle Beach, SC: Myrtle Beach International",confirmed
+13795,OAJ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,83 of 83 matched flights agree (100.0%),1.0,"Jacksonville/Camp Lejeune, NC: Albert J Ellis",confirmed
+13796,OAK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"7,173 of 7,173 matched flights agree (100.0%)",1.0,"Oakland, CA: Oakland International",confirmed
+13830,OGG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,254 of 3,254 matched flights agree (100.0%)",1.0,"Kahului, HI: Kahului Airport",confirmed
+13851,OKC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,720 of 2,720 matched flights agree (100.0%)",1.0,"Oklahoma City, OK: Okc Will Rogers International",confirmed
+13871,OMA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,226 of 2,226 matched flights agree (100.0%)",1.0,"Omaha, NE: Eppley Airfield",confirmed
+13873,OME,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Nome, AK: Nome Airport",confirmed
+13891,ONT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,261 of 3,261 matched flights agree (100.0%)",1.0,"Ontario, CA: Ontario International",confirmed
+13930,ORD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"49,833 of 49,833 matched flights agree (100.0%)",1.0,"Chicago, IL: Chicago O'Hare International",confirmed
+13931,ORF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,334 of 1,334 matched flights agree (100.0%)",1.0,"Norfolk, VA: Norfolk International",confirmed
+13933,ORH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,122 of 122 matched flights agree (100.0%),1.0,"Worcester, MA: Worcester Regional",confirmed
+13964,OTH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,72 of 72 matched flights agree (100.0%),1.0,"North Bend/Coos Bay, OR: Southwest Oregon Regional",confirmed
+13970,OTZ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Kotzebue, AK: Ralph Wien Memorial",confirmed
+14006,PAH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Paducah, KY: Barkley Regional",confirmed
+14025,PBG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,26 of 26 matched flights agree (100.0%),1.0,"Plattsburgh, NY: Plattsburgh International",confirmed
+14027,PBI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,630 of 2,630 matched flights agree (100.0%)",1.0,"West Palm Beach/Palm Beach, FL: Donald J Trump International",confirmed
+14057,PDX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"7,918 of 7,918 matched flights agree (100.0%)",1.0,"Portland, OR: Portland International",confirmed
+14098,PHF,exact distance to identified airports on routes flown in other months,high,"228 of 228 October flight-ends fit (100%); routes: ATL 508 mi; only candidate (also fits: FWA, already identified by voting)",,"Newport News/Williamsburg, VA: Newport News/Williamsburg International",confirmed
+14100,PHL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"10,914 of 10,914 matched flights agree (100.0%)",1.0,"Philadelphia, PA: Philadelphia International",confirmed
+14107,PHX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"22,498 of 22,500 matched flights agree (100.0%)",0.9999111111111111,"Phoenix, AZ: Phoenix Sky Harbor International",confirmed
+14108,PIA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,759 of 759 matched flights agree (100.0%),1.0,"Peoria, IL: General Downing - Peoria International",confirmed
+14109,PIB,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,106 of 106 matched flights agree (100.0%),1.0,"Hattiesburg/Laurel, MS: Hattiesburg-Laurel Regional",confirmed
+14113,PIH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,113 of 113 matched flights agree (100.0%),1.0,"Pocatello, ID: Pocatello Regional",confirmed
+14122,PIT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"3,396 of 3,396 matched flights agree (100.0%)",1.0,"Pittsburgh, PA: Pittsburgh International",confirmed
+14150,PLN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,31 of 31 matched flights agree (100.0%),1.0,"Pellston, MI: Pellston Regional Emmet County",confirmed
+14193,PNS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,659 of 659 matched flights agree (100.0%),1.0,"Pensacola, FL: Pensacola International",confirmed
+14222,PPG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,18 of 18 matched flights agree (100.0%),1.0,"Pago Pago, TT: Pago Pago International",confirmed
+14252,PSC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,265 of 265 matched flights agree (100.0%),1.0,"Pasco/Kennewick/Richland, WA: Tri Cities",confirmed
+14254,PSE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,108 of 108 matched flights agree (100.0%),1.0,"Ponce, PR: Mercedita",confirmed
+14256,PSG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Petersburg, AK: Petersburg James A Johnson",confirmed
+14262,PSP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,134 of 1,134 matched flights agree (100.0%)",1.0,"Palm Springs, CA: Palm Springs International",confirmed
+14307,PVD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,843 of 1,843 matched flights agree (100.0%)",1.0,"Providence, RI: Rhode Island Tf Green International",confirmed
+14321,PWM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,655 of 655 matched flights agree (100.0%),1.0,"Portland, ME: Portland International Jetport",confirmed
+14457,RAP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,331 of 331 matched flights agree (100.0%),1.0,"Rapid City, SD: Rapid City Regional",confirmed
+14487,RDD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Redding, CA: Redding Regional",confirmed
+14489,RDM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,335 of 335 matched flights agree (100.0%),1.0,"Bend/Redmond, OR: Roberts Field",confirmed
+14492,RDU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"4,921 of 4,921 matched flights agree (100.0%)",1.0,"Raleigh/Durham, NC: Raleigh-Durham International",confirmed
+14520,RHI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,53 of 53 matched flights agree (100.0%),1.0,"Rhinelander, WI: Rhinelander/Oneida County",confirmed
+14524,RIC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,255 of 2,255 matched flights agree (100.0%)",1.0,"Richmond, VA: Richmond International",confirmed
+14543,RKS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,114 of 114 matched flights agree (100.0%),1.0,"Rock Springs, WY: Southwest Wyoming Regional",confirmed
+14570,RNO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,025 of 2,025 matched flights agree (100.0%)",1.0,"Reno, NV: Reno/Tahoe International",confirmed
+14574,ROA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,214 of 214 matched flights agree (100.0%),1.0,"Roanoke, VA: Roanoke Blacksburg Regional",confirmed
+14576,ROC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,171 of 1,171 matched flights agree (100.0%)",1.0,"Rochester, NY: Frederick Douglass Grtr Rochester International",confirmed
+14588,ROW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,176 of 176 matched flights agree (100.0%),1.0,"Roswell, NM: Roswell Air Center",confirmed
+14633,RST,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,246 of 246 matched flights agree (100.0%),1.0,"Rochester, MN: Rochester International",confirmed
+14635,RSW,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,629 of 2,629 matched flights agree (100.0%)",1.0,"Fort Myers, FL: Southwest Florida International",confirmed
+14674,SAF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,186 of 186 matched flights agree (100.0%),1.0,"Santa Fe, NM: Santa Fe Regional",confirmed
+14679,SAN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"11,083 of 11,083 matched flights agree (100.0%)",1.0,"San Diego, CA: San Diego International",confirmed
+14683,SAT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"4,549 of 4,549 matched flights agree (100.0%)",1.0,"San Antonio, TX: San Antonio International",confirmed
+14685,SAV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,944 of 944 matched flights agree (100.0%),1.0,"Savannah, GA: Savannah/Hilton Head International",confirmed
+14689,SBA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,104 of 1,104 matched flights agree (100.0%)",1.0,"Santa Barbara, CA: Santa Barbara Municipal",confirmed
+14696,SBN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,338 of 338 matched flights agree (100.0%),1.0,"South Bend, IN: South Bend International",confirmed
+14698,SBP,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,421 of 421 matched flights agree (100.0%),1.0,"San Luis Obispo, CA: San Luis Obispo County Regional",confirmed
+14709,SCC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,162 of 162 matched flights agree (100.0%),1.0,"Deadhorse, AK: Deadhorse Airport",confirmed
+14711,SCE,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,121 of 121 matched flights agree (100.0%),1.0,"State College, PA: State College Regional",confirmed
+14730,SDF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,167 of 1,167 matched flights agree (100.0%)",1.0,"Louisville, KY: Louisville Muhammad Ali International",confirmed
+14747,SEA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"16,839 of 16,839 matched flights agree (100.0%)",1.0,"Seattle, WA: Seattle/Tacoma International",confirmed
+14771,SFO,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"24,951 of 24,956 matched flights agree (100.0%)",0.9997996473793878,"San Francisco, CA: San Francisco International",confirmed
+14783,SGF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,854 of 854 matched flights agree (100.0%),1.0,"Springfield, MO: Springfield-Branson National",confirmed
+14794,SGU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,341 of 341 matched flights agree (100.0%),1.0,"St. George, UT: St George Regional",confirmed
+14814,SHV,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,815 of 815 matched flights agree (100.0%),1.0,"Shreveport, LA: Shreveport Regional",confirmed
+14828,SIT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,186 of 186 matched flights agree (100.0%),1.0,"Sitka, AK: Sitka Rocky Gutierrez",confirmed
+14831,SJC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"6,008 of 6,008 matched flights agree (100.0%)",1.0,"San Jose, CA: Norman Y. Mineta San Jose International",confirmed
+14842,SJT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,296 of 296 matched flights agree (100.0%),1.0,"San Angelo, TX: San Angelo Regional/Mathis Field",confirmed
+14843,SJU,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,858 of 2,858 matched flights agree (100.0%)",1.0,"San Juan, PR: Luis Munoz Marin International",confirmed
+14869,SLC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"10,295 of 10,295 matched flights agree (100.0%)",1.0,"Salt Lake City, UT: Salt Lake City International",confirmed
+14893,SMF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"6,246 of 6,246 matched flights agree (100.0%)",1.0,"Sacramento, CA: Sacramento International",confirmed
+14905,SMX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Santa Maria, CA: Santa Maria Public/Capt. G. Allan Hancock Field",confirmed
+14908,SNA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"6,378 of 6,378 matched flights agree (100.0%)",1.0,"Santa Ana, CA: John Wayne Airport-Orange County",confirmed
+14952,SPI,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,300 of 300 matched flights agree (100.0%),1.0,"Springfield, IL: Abraham Lincoln Capital",confirmed
+14960,SPS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,236 of 236 matched flights agree (100.0%),1.0,"Wichita Falls, TX: Sheppard AFB/Wichita Falls Municipal",confirmed
+14986,SRQ,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,342 of 342 matched flights agree (100.0%),1.0,"Sarasota/Bradenton, FL: Sarasota/Bradenton International",confirmed
+15016,STL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"7,224 of 7,224 matched flights agree (100.0%)",1.0,"St. Louis, MO: St Louis Lambert International",confirmed
+15024,STT,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,306 of 306 matched flights agree (100.0%),1.0,"Charlotte Amalie, VI: Cyril E King",confirmed
+15027,STX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,117 of 117 matched flights agree (100.0%),1.0,"Christiansted, VI: Henry E. Rohlsen",confirmed
+15041,SUN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,91 of 91 matched flights agree (100.0%),1.0,"Sun Valley/Hailey/Ketchum, ID: Friedman Memorial",confirmed
+15048,SUX,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,114 of 114 matched flights agree (100.0%),1.0,"Sioux City, IA: Sioux Gateway Brig Gen Bud Day Field",confirmed
+15070,SWF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Newburgh/Poughkeepsie, NY: New York Stewart International",confirmed
+15096,SYR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,874 of 874 matched flights agree (100.0%),1.0,"Syracuse, NY: Syracuse Hancock International",confirmed
+15249,TLH,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,272 of 272 matched flights agree (100.0%),1.0,"Tallahassee, FL: Tallahassee International",confirmed
+15295,TOL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,176 of 176 matched flights agree (100.0%),1.0,"Toledo, OH: Eugene F Kranz Toledo Express",confirmed
+15304,TPA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"8,799 of 8,799 matched flights agree (100.0%)",1.0,"Tampa, FL: Tampa International",confirmed
+15323,TRI,exact distance to identified airports on routes flown in other months,high,318 of 318 October flight-ends fit (100%); routes: ATL 227 mi; only candidate,,"Bristol/Johnson City/Kingsport, TN: Tri Cities",confirmed
+15356,TTN,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,458 of 458 matched flights agree (100.0%),1.0,"Trenton, NJ: Trenton Mercer",confirmed
+15370,TUL,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"2,107 of 2,107 matched flights agree (100.0%)",1.0,"Tulsa, OK: Tulsa International",confirmed
+15376,TUS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,986 of 1,989 matched flights agree (99.8%)",0.9984917043740573,"Tucson, AZ: Tucson International",confirmed
+15380,TVC,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,289 of 289 matched flights agree (100.0%),1.0,"Traverse City, MI: Cherry Capital",confirmed
+15389,TWF,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,30 of 30 matched flights agree (100.0%),1.0,"Twin Falls, ID: Joslin Field - Magic Valley Regional",confirmed
+15401,TXK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,175 of 175 matched flights agree (100.0%),1.0,"Texarkana, AR: Texarkana Regional-Webb Field",confirmed
+15411,TYR,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,432 of 432 matched flights agree (100.0%),1.0,"Tyler, TX: Tyler Pounds Regional",confirmed
+15412,TYS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,845 of 845 matched flights agree (100.0%),1.0,"Knoxville, TN: McGhee Tyson",confirmed
+15497,UST,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,28 of 28 matched flights agree (100.0%),1.0,"St. Augustine, FL: Northeast Florida Regional",confirmed
+15607,VLD,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,47 of 47 matched flights agree (100.0%),1.0,"Valdosta, GA: Valdosta Regional",confirmed
+15624,VPS,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,539 of 539 matched flights agree (100.0%),1.0,"Valparaiso, FL: Eglin AFB Destin Fort Walton Beach",confirmed
+15841,WRG,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Wrangell, AK: Wrangell Airport",confirmed
+15919,XNA,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,"1,425 of 1,425 matched flights agree (100.0%)",1.0,"Fayetteville, AR: Northwest Arkansas National",confirmed
+15991,YAK,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,124 of 124 matched flights agree (100.0%),1.0,"Yakutat, AK: Yakutat Airport",confirmed
+16218,YUM,"voting (airline, flight number, scheduled departure, distance vs Sep/Nov)",high,291 of 291 matched flights agree (100.0%),1.0,"Yuma, AZ: Yuma MCAS/Yuma International",confirmed
