@@ -16,3 +16,10 @@ tableau/route_test/*.hyper
 tableau/route_test/*.twbx
 *.twbr
 ~*
+
+# Tableau extracts over the 50 MB commit limit (zipped copies are committed)
+tableau/data/flights_summary.csv
+
+
+# Tableau extracts: rebuilt by run_all; also packed inside the .twbx
+tableau/data/*.hyper
