@@ -23,3 +23,10 @@ tableau/data/flights_summary.csv
 
 # Tableau extracts: rebuilt by run_all; also packed inside the .twbx
 tableau/data/*.hyper
+
+# Private session files: never committed
+CLAUDE.md
+PROGRESS.md
+FlightDelays_Claude_Code_Prompt_v2.md
+private/
+.tmp/

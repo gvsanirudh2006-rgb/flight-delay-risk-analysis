@@ -212,11 +212,21 @@ def reasons(row: pd.DataFrame, f: dict, art: dict, n=3) -> list:
             return value > prior if up else value < prior
         return True
 
+    def top(indices, up):
+        # several features can share one wording (e.g. departure hour and minute): keep each wording once
+        out = []
+        for i in indices:
+            text = _describe(feats[i], row[feats[i]].iloc[0], f, art, up=up)
+            if text not in out:
+                out.append(text)
+            if len(out) == n:
+                break
+        return out
+
     order = np.argsort(-contrib)
-    up = [i for i in order if contrib[i] > 0 and consistent(i, True)][:n]
-    down = [i for i in order[::-1] if contrib[i] < 0 and consistent(i, False)][:n]
-    return ([("raises risk", _describe(feats[i], row[feats[i]].iloc[0], f, art, up=True)) for i in up],
-            [("lowers risk", _describe(feats[i], row[feats[i]].iloc[0], f, art, up=False)) for i in down])
+    up = top([i for i in order if contrib[i] > 0 and consistent(i, True)], True)
+    down = top([i for i in order[::-1] if contrib[i] < 0 and consistent(i, False)], False)
+    return [("raises risk", t) for t in up], [("lowers risk", t) for t in down]
 
 
 # ---------------------------------------------------------------- scoring
