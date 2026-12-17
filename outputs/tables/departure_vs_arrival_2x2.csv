@@ -1,0 +1,5 @@
+departed_late,arrived_late,flights
+False,False,4430885
+False,True,232701
+True,False,219684
+True,True,830738

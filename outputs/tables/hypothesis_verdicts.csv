@@ -1,0 +1,9 @@
+id,topic,verdict,parts_true,evidence
+H1,Time of day,Right,1 of 1,Evening (17:00+) Delay Rate 25.1% vs early morning (before 08:00) 9.9%: 2.53 times.
+H2,Month,Wrong,0 of 1,"Top three months: Jun, Feb, Jan; bottom two: Sep, Oct."
+H3,Weekday,Right,1 of 1,"Largest weekday gap from the yearly 18.6%: 2.6 points (Thursday 20.0%, Saturday 16.0%); hours span 19.1 points."
+H4,Airline,Right,1 of 1,"Best-to-worst gap 18.4 points raw, 12.0 after adjusting for origin airport, hour and month (65% of the raw gap)."
+H5,Airport size,Partly right,1 of 2,30 busiest airports vs the rest: Delay Rate 19.6% vs 16.5% (higher); Cancellation Rate 1.49% vs 1.67% (not higher).
+H6,Distance and making up time,Partly right,1 of 2,"(a) Flights of 1,000+ miles: adjusted Delay Rate 19.2% vs 18.4% for shorter flights; late departures recover 1.0 min on the shortest band and 10.3 min on the longest. (b) 20.9% of flights leaving 15+ min late arrive on time."
+H7,Knock-on delay,Right,2 of 2,"Late departure after a late previous departure (same aircraft, same day): 65.8% vs 12.2% (5.4 times). Largest cause share: Late aircraft (39.8%)."
+H8,Weather,Right,3 of 3,"Weather share of delay minutes 4.9%; top cancellation reason: Weather (54%); months with most weather cancellations: Feb, Jan."

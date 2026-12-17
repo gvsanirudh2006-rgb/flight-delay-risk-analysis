@@ -1,4 +1,204 @@
 {
+  "analysis": {
+    "airline_adjusted": {
+      "adjusted_best": "Alaska Airlines Inc.",
+      "adjusted_best_rate": 14.876775951446682,
+      "adjusted_gap_pp": 11.986053569709625,
+      "adjusted_worst": "Spirit Air Lines",
+      "adjusted_worst_rate": 26.862829521156307,
+      "biggest_mover_better": "Virgin America",
+      "biggest_mover_better_adj": 17.70074343862623,
+      "biggest_mover_better_expected": 20.219009214963748,
+      "biggest_mover_better_raw": 19.230015673981192,
+      "biggest_mover_better_steps": 4,
+      "biggest_mover_worse": "Hawaiian Airlines Inc.",
+      "biggest_mover_worse_adj": 19.30077389875155,
+      "biggest_mover_worse_expected": 10.92837744544551,
+      "biggest_mover_worse_raw": 11.333359634933785,
+      "biggest_mover_worse_steps": 8,
+      "gap_ratio": 0.6523315349060335,
+      "raw_gap_pp": 18.374174677046977
+    },
+    "airlines": {
+      "airline_rate_gap_pp": 18.374174677046977,
+      "best_airline": "Hawaiian Airlines Inc.",
+      "best_airline_month": "Hawaiian Airlines Inc., Nov",
+      "best_airline_month_rate": 5.888223552894211,
+      "best_airline_rate": 11.333359634933785,
+      "highest_cancel_airline": "American Eagle Airlines Inc.",
+      "highest_cancel_airline_rate": 5.099581851258519,
+      "worst_airline": "Spirit Air Lines",
+      "worst_airline_month": "Spirit Air Lines, Jun",
+      "worst_airline_month_rate": 47.388739946380696,
+      "worst_airline_rate": 29.707534311980762
+    },
+    "airport_size_adjusted": {
+      "other_adjusted_rate": 17.380600533488312,
+      "top30_adjusted_rate": 19.148034095750653
+    },
+    "airports": {
+      "airport_shrink_k": 172.4337231043497,
+      "october_flights_in_airport_results_after": 486165,
+      "october_flights_in_airport_results_before": 0,
+      "rest_cancel_rate": 1.6652596745688997,
+      "rest_delay_rate": 16.511184381541323,
+      "top30_cancel_rate": 1.4878281475699018,
+      "top30_delay_rate": 19.59835674790046,
+      "top30_share_of_flights": 67.97924551290677,
+      "top_airport": "ATL",
+      "top_airport_flights_after_fix": 379424,
+      "top_airport_flights_before_fix": 346836,
+      "worst_airport": "ASE (Aspen)",
+      "worst_airport_flights": 3321,
+      "worst_airport_rate": 29.328515507377297
+    },
+    "causes": {
+      "bts_causes_url": "https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations",
+      "cancel_reason_counts": {
+        "Air system": 15749,
+        "Airline": 25262,
+        "Security": 22,
+        "Weather": 48851
+      },
+      "cancel_reason_shares": {
+        "Air system": 17.521472119620846,
+        "Airline": 28.105113257086913,
+        "Security": 0.024475991277646745,
+        "Weather": 54.348938632014594
+      },
+      "corr_delay_cancel_airports": 0.3953198765172641,
+      "corr_delay_cancel_days": 0.460962873108969,
+      "top10_days_share_of_cancellations": 21.9916781629656,
+      "top_cancel_reason": "Weather",
+      "weather_cancel_top2_months": [
+        2,
+        1
+      ],
+      "worst_cancel_day": "2015-01-27",
+      "worst_cancel_day_airports": "LGA 332, BOS 306, EWR 293",
+      "worst_cancel_day_count": 2884,
+      "worst_cancel_day_rate": 19.03002309468822,
+      "worst_cancel_day_reason": "Weather"
+    },
+    "dep_vs_arr": {
+      "late_dep_late_arrival_pct": 79.08611967380729,
+      "late_dep_on_time_arrival_pct": 20.91388032619271,
+      "late_departures": 1050422,
+      "mean_minutes_recovered_late_departures": 4.53653008029154,
+      "ontime_dep_late_arrival_pct": 4.989743943823487,
+      "pct_late_departures_recovering_some": 69.84783258537998,
+      "share_of_delayed_that_departed_late_pct": 78.1180678910591
+    },
+    "distance": {
+      "band_adjusted_max": 19.50088965430389,
+      "band_adjusted_min": 18.081322581813513,
+      "long_adjusted_rate": 19.23913290845796,
+      "long_raw_rate": 19.076245007133327,
+      "longest_band": "2000-plus",
+      "recovered_minutes_longest_band": 10.304396777353745,
+      "recovered_minutes_shortest_band": 0.977270964238616,
+      "short_adjusted_rate": 18.364637429805914,
+      "short_raw_rate": 18.42637827782846,
+      "shortest_band": "0000-250"
+    },
+    "hypotheses": {
+      "H1": "Right",
+      "H2": "Wrong",
+      "H3": "Right",
+      "H4": "Right",
+      "H5": "Partly right",
+      "H6": "Partly right",
+      "H7": "Right",
+      "H8": "Right"
+    },
+    "knock_on": {
+      "chain_link_integrity_pct": 99.20495049482287,
+      "chained_flights_with_previous": 4368533,
+      "fade_pos2_after_late_first": 58.65387776572312,
+      "fade_pos2_after_ontime_first": 11.82269535505727,
+      "fade_pos6_after_late_first": 38.90191664321671,
+      "fade_pos6_after_ontime_first": 25.34232577151032,
+      "knock_on_gap_pp": 53.62609329061763,
+      "knock_on_ratio": 5.392173182874868,
+      "p_dep_late_first_flight": 10.822967055741984,
+      "p_dep_late_given_prev_late": 65.83556023506927,
+      "p_dep_late_given_prev_on_time": 12.209466944451636,
+      "turn_120plus_prev_late_rate": 34.14771527142153,
+      "turn_under45_prev_late_rate": 87.20841343729771
+    },
+    "kpis": {
+      "avg_delay_of_delayed": 58.914396594445,
+      "cancel_rate": 1.5446430612129514,
+      "cancelled": 89884,
+      "cause_minutes_total": 62651867.0,
+      "cause_share": {
+        "Air system": 22.88161979275095,
+        "Airline": 32.19849138733567,
+        "Late aircraft": 39.84227796435819,
+        "Security": 0.12926191010397184,
+        "Weather": 4.948348945451219
+      },
+      "delay_rate": 18.611086998828142,
+      "delay_rate_incl_diverted": 18.561752567332757,
+      "delayed": 1063439,
+      "diversion_rate": 0.26508087087278404,
+      "diverted": 15187,
+      "largest_cause": "Late aircraft",
+      "measured": 5714008,
+      "scheduled": 5819079
+    },
+    "logistic": {
+      "airline_odds_ratio_max": 1.882718682275258,
+      "airline_odds_ratio_min": 0.659279531109064,
+      "distance_odds_ratio_long_bands_mean": 1.0926423176492455,
+      "reference_levels": "airline WN, origin ATL, hour 8, month Jan, distance 0-250 mi",
+      "sample_rows": 491042
+    },
+    "routes": {
+      "best_route": "RDM-SLC",
+      "best_route_rate": 3.8580246913580245,
+      "route_min_flights": 365,
+      "route_shrink_k": 66.61332291392958,
+      "routes_365plus": 3336,
+      "routes_total": 4696,
+      "share_flights_on_365plus_routes": 96.56521246747123,
+      "top20_routes_october_flights": 1488,
+      "worst_route": "ORD-ASE",
+      "worst_route_flights": 569,
+      "worst_route_rate": 40.597539543058,
+      "worst_route_rate_shrunk": 38.29332311105143
+    },
+    "time": {
+      "best_hour": 5,
+      "best_hour_rate": 7.266076941036084,
+      "best_month": "Oct",
+      "best_month_rate": 12.44185902029084,
+      "best_weekday": "Saturday",
+      "best_weekday_rate": 15.993591834663535,
+      "bottom2_months": [
+        9,
+        10
+      ],
+      "early_morning_delay_rate": 9.914461475201403,
+      "evening_delay_rate": 25.13178011126462,
+      "evening_vs_morning_ratio": 2.534860836781263,
+      "hour_range_pp": 19.050106835756814,
+      "top3_months": [
+        6,
+        2,
+        1
+      ],
+      "weekday_max_abs_gap_pp": 2.617495164164607,
+      "worst_hour": 20,
+      "worst_hour_rate": 26.316183776792897,
+      "worst_month": "Jun",
+      "worst_month_rate": 23.48436735944421,
+      "worst_time_block": "Evening (17-20)",
+      "worst_time_block_rate": 25.646679269139423,
+      "worst_weekday": "Thursday",
+      "worst_weekday_rate": 20.013381731372235
+    }
+  },
   "data": {
     "airlines": 14,
     "airports": 322,
