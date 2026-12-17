@@ -14,3 +14,5 @@ data/interim/
 # Tableau build artefacts (rebuilt by scripts)
 tableau/route_test/*.hyper
 tableau/route_test/*.twbx
+*.twbr
+~*
