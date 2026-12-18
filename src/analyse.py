@@ -144,10 +144,11 @@ def airports(con, overall) -> dict:
         FROM flights f JOIN airports_clean a ON f.ORIGIN_AIRPORT = a.IATA_CODE GROUP BY ALL""")
     df = _rates(df)
     df["delay_rate_shrunk"], k = shrink(df.delayed, df.measured, overall["delay_rate"])
+    df = df.sort_values("airport")   # ties broken by code, so every run gives the same ranks
     df["size_rank"] = df["scheduled"].rank(ascending=False, method="first").astype(int)
     df["size_group"] = pd.cut(df["size_rank"], [0, 10, 30, 100, 10_000],
                               labels=["Top 10", "11-30", "31-100", "Smaller (101+)"]).astype(str)
-    df = df.sort_values("scheduled", ascending=False)
+    df = df.sort_values("size_rank")
     _save(df, "airport_kpis")
 
     # Before and after the October fix: airport results with a plain join
@@ -201,7 +202,7 @@ def routes(con, overall) -> dict:
     n_all = len(df)
     df = df[df.scheduled >= config.MIN_ROUTE_FLIGHTS].copy()
     df["delay_rate_shrunk"], k = shrink(df.delayed, df.measured, overall["delay_rate"])
-    df = df.sort_values("delay_rate_shrunk", ascending=False)
+    df = df.sort_values(["delay_rate_shrunk", "route"], ascending=[False, True])   # ties broken by name
     df["risk_rank"] = np.arange(1, len(df) + 1)
     _save(df, "route_kpis")
     top = df.head(20)
@@ -308,7 +309,7 @@ def airline_adjusted(con, overall) -> dict:
 def airport_size_adjusted(con) -> dict:
     """Are big airports worse once airline, hour and month are held constant?"""
     con.execute("""CREATE OR REPLACE TEMP TABLE size_lookup AS
-        SELECT ORIGIN_AIRPORT, CASE WHEN row_number() OVER (ORDER BY count(*) DESC) <= 30
+        SELECT ORIGIN_AIRPORT, CASE WHEN row_number() OVER (ORDER BY count(*) DESC, ORIGIN_AIRPORT) <= 30
                THEN 'Top 30' ELSE 'Other' END AS size_group FROM flights GROUP BY 1""")
     df = indirect_standardise(con, "(SELECT size_group FROM size_lookup s WHERE s.ORIGIN_AIRPORT = flights.ORIGIN_AIRPORT)",
                               ["AIRLINE", "SCHED_DEP_HOUR", "MONTH"], "airline x departure hour x month")
@@ -360,7 +361,7 @@ def causes_and_cancellations(con, overall) -> dict:
 
     # worst days for cancellations: what drove them, and where
     days = _q(con, f"""SELECT FLIGHT_DATE AS date, any_value(WEEKDAY_NAME) AS weekday, {COUNTS},
-            mode(CANCELLATION_REASON_NAME) AS main_reason,
+            mode(CANCELLATION_REASON_NAME ORDER BY CANCELLATION_REASON_NAME) AS main_reason,
             100.0 * count(*) FILTER (WHERE CANCELLATION_REASON = 'B') / nullif(count(*) FILTER (WHERE CANCELLED), 0) AS weather_share_pct
         FROM flights GROUP BY 1""")
     days = _rates(days).sort_values("cancelled", ascending=False)
@@ -368,7 +369,7 @@ def causes_and_cancellations(con, overall) -> dict:
     where = _q(con, f"""SELECT FLIGHT_DATE AS date, ORIGIN_AIRPORT AS airport, count(*) AS cancelled
         FROM flights WHERE CANCELLED AND FLIGHT_DATE IN ({', '.join(f"DATE '{d.date()}'" for d in top_days.date)})
         GROUP BY ALL""")
-    where = where.sort_values("cancelled", ascending=False).groupby("date").head(3)
+    where = where.sort_values(["cancelled", "airport"], ascending=[False, True]).groupby("date").head(3)
     top_days["top_airports"] = top_days.date.map(
         where.groupby("date").apply(lambda g: ", ".join(f"{a} {c}" for a, c in zip(g.airport, g.cancelled))))
     _save(top_days, "worst_cancellation_days")
@@ -510,15 +511,15 @@ def departure_vs_arrival(con) -> dict:
 def logistic_check(con) -> dict:
     """Odds ratios for airline and distance with airport, hour and month held constant.
 
-    A cross-check on the standardisation, fitted on a fixed random sample of
-    500,000 measured flights (seeded) to fit in memory.
+    A cross-check on the standardisation, fitted on a fixed pseudo-random sample
+    of about 500,000 measured flights (chosen by a hash of the row number) to fit in memory.
     """
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import OneHotEncoder
 
     df = _q(con, f"""SELECT IS_DELAYED::INT AS y, AIRLINE, ORIGIN_AIRPORT, SCHED_DEP_HOUR::VARCHAR AS hour,
             MONTH::VARCHAR AS month, {_dist_band_sql()} AS distance_band
-        FROM flights WHERE MEASURED USING SAMPLE 500000 ROWS (reservoir, {config.RANDOM_SEED})""")
+        FROM flights WHERE MEASURED AND hash(ROW_ID) % 1000 < 88 ORDER BY ROW_ID""")
     cols = ["AIRLINE", "ORIGIN_AIRPORT", "hour", "month", "distance_band"]
     # Reference levels: the largest airline (WN), shortest band - dropped so odds ratios read against them
     enc = OneHotEncoder(drop=[["WN"], ["ATL"], ["8"], ["1"], ["0000-250"]], handle_unknown="ignore",

@@ -1,7 +1,11 @@
 """Run the whole project, from the raw files to the dashboard, notebook and report.
 
     python run_all.py            reuse finished steps where their outputs already exist
-    python run_all.py --force    redo every step from the raw data (about 20-30 minutes)
+    python run_all.py --force    redo every step from the raw data
+
+The delay-risk models are frozen, because the Nov-Dec test has been used: --force scores the
+flights again with the saved models and stops if the results do not repeat. To fit new models:
+python -m src.model --retrain
 
 Needs the three raw files in data/raw/ (see data/raw/README.md). Every number in the
 README, report, model card and dashboards is read from what these steps save.
@@ -26,7 +30,7 @@ def main(force: bool) -> None:
     step("1/12 clean the raw data", clean.run, force=force)
     step("2/12 data dictionary", data_dictionary.build)
     step("3/12 analysis and hypothesis verdicts", analyse.run, force=force)
-    step("4/12 delay-risk model (train, choose, calibrate, test)", model.run, force=force)
+    step("4/12 delay-risk model (frozen: score again and check)", model.run, force=force)
     if force or not (config.OUTPUTS / "tables" / "high_risk_flights_test.csv").exists():
         step("5/12 score the Nov-Dec test flights", model.score_test_flights)
     else:

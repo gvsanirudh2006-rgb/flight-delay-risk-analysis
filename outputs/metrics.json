@@ -2,21 +2,21 @@
   "analysis": {
     "airline_adjusted": {
       "adjusted_best": "Alaska Airlines Inc.",
-      "adjusted_best_rate": 14.876775951446682,
-      "adjusted_gap_pp": 11.986053569709625,
+      "adjusted_best_rate": 14.876775951446655,
+      "adjusted_gap_pp": 11.986053569709673,
       "adjusted_worst": "Spirit Air Lines",
-      "adjusted_worst_rate": 26.862829521156307,
+      "adjusted_worst_rate": 26.86282952115633,
       "biggest_mover_better": "Virgin America",
-      "biggest_mover_better_adj": 17.70074343862623,
-      "biggest_mover_better_expected": 20.219009214963748,
+      "biggest_mover_better_adj": 17.700743438626233,
+      "biggest_mover_better_expected": 20.21900921496374,
       "biggest_mover_better_raw": 19.230015673981192,
       "biggest_mover_better_steps": 4,
       "biggest_mover_worse": "Hawaiian Airlines Inc.",
-      "biggest_mover_worse_adj": 19.30077389875155,
-      "biggest_mover_worse_expected": 10.92837744544551,
+      "biggest_mover_worse_adj": 19.300773898751473,
+      "biggest_mover_worse_expected": 10.928377445445555,
       "biggest_mover_worse_raw": 11.333359634933785,
       "biggest_mover_worse_steps": 8,
-      "gap_ratio": 0.6523315349060335,
+      "gap_ratio": 0.652331534906036,
       "raw_gap_pp": 18.374174677046977
     },
     "airlines": {
@@ -33,8 +33,8 @@
       "worst_airline_rate": 29.707534311980762
     },
     "airport_size_adjusted": {
-      "other_adjusted_rate": 17.380600533488312,
-      "top30_adjusted_rate": 19.148034095750653
+      "other_adjusted_rate": 17.380600533487474,
+      "top30_adjusted_rate": 19.148034095751292
     },
     "airports": {
       "airport_shrink_k": 172.4337231043497,
@@ -67,7 +67,7 @@
         "Weather": 54.348938632014594
       },
       "corr_delay_cancel_airports": 0.3953198765172641,
-      "corr_delay_cancel_days": 0.460962873108969,
+      "corr_delay_cancel_days": 0.4609628731089688,
       "top10_days_share_of_cancellations": 21.9916781629656,
       "top_cancel_reason": "Weather",
       "weather_cancel_top2_months": [
@@ -90,14 +90,14 @@
       "share_of_delayed_that_departed_late_pct": 78.1180678910591
     },
     "distance": {
-      "band_adjusted_max": 19.50088965430389,
-      "band_adjusted_min": 18.081322581813513,
-      "long_adjusted_rate": 19.23913290845796,
+      "band_adjusted_max": 19.500889654303823,
+      "band_adjusted_min": 18.08132258181356,
+      "long_adjusted_rate": 19.239132908458004,
       "long_raw_rate": 19.076245007133327,
       "longest_band": "2000-plus",
       "recovered_minutes_longest_band": 10.304396777353745,
       "recovered_minutes_shortest_band": 0.977270964238616,
-      "short_adjusted_rate": 18.364637429805914,
+      "short_adjusted_rate": 18.364637429805924,
       "short_raw_rate": 18.42637827782846,
       "shortest_band": "0000-250"
     },
@@ -148,17 +148,17 @@
       "scheduled": 5819079
     },
     "logistic": {
-      "airline_odds_ratio_max": 1.882718682275258,
-      "airline_odds_ratio_min": 0.659279531109064,
-      "distance_odds_ratio_long_bands_mean": 1.0926423176492455,
+      "airline_odds_ratio_max": 1.8135754605248213,
+      "airline_odds_ratio_min": 0.6333091618731382,
+      "distance_odds_ratio_long_bands_mean": 1.0929426956626302,
       "reference_levels": "airline WN, origin ATL, hour 8, month Jan, distance 0-250 mi",
-      "sample_rows": 491042
+      "sample_rows": 502219
     },
     "routes": {
-      "best_route": "RDM-SLC",
+      "best_route": "SLC-RDM",
       "best_route_rate": 3.8580246913580245,
       "route_min_flights": 365,
-      "route_shrink_k": 66.61332291392958,
+      "route_shrink_k": 66.61332291392957,
       "routes_365plus": 3336,
       "routes_total": 4696,
       "share_flights_on_365plus_routes": 96.56521246747123,
@@ -311,10 +311,10 @@
   "impact": {
     "completed_flights_per_month": 476167.3333333333,
     "delayed_flights_per_month": 88619.91666666667,
-    "extra_passengers_vs_rule_per_month_central": 193102.58817717736,
-    "extra_passengers_vs_rule_per_month_high": 224537.893229276,
-    "extra_passengers_vs_rule_per_month_low": 168403.41992195701,
-    "extra_vs_rule_flights_per_month": 2245.37893229276,
+    "extra_passengers_vs_rule_per_month_central": 194013.4494421641,
+    "extra_passengers_vs_rule_per_month_high": 225597.03423507453,
+    "extra_passengers_vs_rule_per_month_low": 169197.7756763059,
+    "extra_vs_rule_flights_per_month": 2255.9703423507453,
     "false_alarms_per_month": 83593.04195830705,
     "passengers_per_flight": {
       "central": 86,
@@ -345,19 +345,19 @@
     "model_b": {
       "auc": 0.7494883587951491,
       "avg_precision": 0.5221872268686295,
-      "brier": 0.11699142433964163,
+      "brier": 0.11699142433964162,
       "n": 932084,
       "positive_rate": 0.17953639371558786,
-      "share_prev_status_departed": 60.44637607769256,
-      "share_prev_status_none": 24.289119864733223,
-      "share_prev_status_not_yet": 15.26450405757421
+      "share_prev_status_departed": 60.44637680053711,
+      "share_prev_status_none": 24.289119720458984,
+      "share_prev_status_not_yet": 15.264503479003906
     },
     "precision_pct": 26.841034582970067,
     "rule1_accuracy": 0.8204636062844122,
     "rule1_auc": 0.5,
     "rule2_auc": 0.5862968872091096,
     "rule3_auc": 0.6072029416660417,
-    "rule3_caught_per_100_delayed_same_count": 33.34110180885965,
+    "rule3_caught_per_100_delayed_same_count": 33.32915030804993,
     "sample_rows": null,
     "split_checks": {
       "Random 20% of flights held out": 0.7130120575831594,

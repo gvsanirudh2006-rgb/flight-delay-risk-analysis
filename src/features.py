@@ -185,7 +185,8 @@ def schedule_features(con) -> pd.DataFrame:
                                 AND vo.SCHED_DEP_HOUR = b.SCHED_DEP_HOUR
         LEFT JOIN vol_dest vd ON vd.DESTINATION_AIRPORT = b.DESTINATION_AIRPORT AND vd.DAY_OF_WEEK = b.DAY_OF_WEEK
                               AND vd.SCHED_ARR_HOUR = b.SCHED_ARR_HOUR
-        LEFT JOIN vol_daily vy ON vy.ORIGIN_AIRPORT = b.ORIGIN_AIRPORT""").df()
+        LEFT JOIN vol_daily vy ON vy.ORIGIN_AIRPORT = b.ORIGIN_AIRPORT
+        ORDER BY b.ROW_ID   -- fixed row order, so every run gives the same numbers""").df()
     return add_calendar_features(df)
 
 

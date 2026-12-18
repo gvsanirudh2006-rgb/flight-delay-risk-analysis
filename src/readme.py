@@ -180,10 +180,14 @@ cd flight-delay-risk-analysis
 python -m venv .venv && .venv/Scripts/activate      # Windows; use .venv/bin/activate elsewhere
 pip install -r requirements.txt
 # put flights.csv, airlines.csv and airports.csv in data/raw/ (see data/raw/README.md)
-python run_all.py                                     # about 20-30 minutes from raw data
+python run_all.py --force                             # every step from the raw data
 python -m pytest                                      # tests, including the leakage tests
 python predict.py --airline DL --origin ATL --destination LGA --date 2015-12-18 --dep 1830
 ```
+
+The warning models are frozen, because their November-December test has been used. The run above scores
+the flights again with the saved models and stops if the results do not repeat.
+`python -m src.model --retrain` fits new ones; their numbers can differ slightly.
 
 ## What is where
 

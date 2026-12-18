@@ -14,6 +14,10 @@ Design
 - Second check: hold out whole weeks across the year (month allowed).
 - Random split, only to show it flatters the model (same-day weather leaks).
 - Model B (day-of-travel update) is trained and reported separately.
+
+The test months have been used, so both models are frozen. A normal rerun loads
+models/*.joblib, scores the flights again from the cleaned data and stops if the
+headline results are not reproduced. `python -m src.model --retrain` fits new models.
 """
 import time
 
@@ -103,6 +107,91 @@ def best_f1_threshold(y, p):
     return float(best_thr), float(best)
 
 
+def test_tables(df, te, p_te, yt) -> None:
+    """Calibration and performance by group on the test months."""
+    bins = pd.qcut(p_te, 10, duplicates="drop")
+    calib = pd.DataFrame({"p": p_te, "y": yt}).groupby(bins, observed=True).agg(
+        mean_predicted=("p", "mean"), actual_rate=("y", "mean"), flights=("y", "size")).reset_index(drop=True)
+    calib.to_csv(T / "model_calibration_test.csv", index=False)
+
+    # performance by airline, airport size and time block (test months)
+    seg = df.loc[te, ["AIRLINE", "ORIGIN_AIRPORT", "dep_hour"]].copy()
+    seg["p"], seg["y"] = p_te, yt
+    ap = pd.read_csv(T / "airport_kpis.csv")[["airport", "size_group"]]
+    seg = seg.merge(ap, left_on="ORIGIN_AIRPORT", right_on="airport", how="left")
+    seg["time_block"] = pd.cut(seg.dep_hour, [-1, 5, 11, 16, 20, 23],
+                               labels=[b[2] for b in config.TIME_BLOCKS]).astype(str)
+    seg_rows = []
+    for dim in ["AIRLINE", "size_group", "time_block"]:
+        for key, g in seg.groupby(dim, observed=True):
+            if g.y.nunique() < 2 or len(g) < 1000:
+                continue
+            seg_rows.append({"dimension": dim, "group": str(key), "flights": len(g), "auc": roc_auc_score(g.y, g.p),
+                             "mean_predicted_pct": 100 * g.p.mean(), "actual_rate_pct": 100 * g.y.mean()})
+    segments = pd.DataFrame(seg_rows)
+    segments.to_csv(T / "model_segments_test.csv", index=False)
+
+
+def rerun_frozen(saved: dict) -> dict:
+    """Score Sep-Dec again with the saved models, without fitting anything, and check the results repeat.
+
+    Figures that need training (the LightGBM comparison, the three test designs) keep their
+    saved values from the one training run; everything else is recomputed.
+    """
+    start = time.time()
+    art = joblib.load(config.MODELS / "model_a.joblib")
+    con = load.connect()
+    clean.register_clean(con)
+    features.register_base(con)
+    df, _ = build_frame(con, TRAIN)
+    df = df[~df.MONTH.isin(config.TRAIN_MONTHS)].reset_index(drop=True)
+    gc.collect()
+    va, te = df.MONTH.isin(config.VALID_MONTHS).values, df.MONTH.isin(config.TEST_MONTHS).values
+    y, yt = df.y.values, df.y.values[te]
+    p_raw_te = art["model"].predict_proba(df[te])
+    p_va = art["calibrator"].predict(art["model"].predict_proba(df[va]))
+    p_te = art["calibrator"].predict(p_raw_te)
+    rule_hour, rule_airline_hour = df.loc[te, "te_hour"].values, df.loc[te, "te_airline_hour"].values
+
+    comparison = pd.read_csv(T / "model_comparison.csv").set_index("model")
+    for name, p in [("Rule 2: past delay rate for the hour", rule_hour),
+                    ("Rule 3: past delay rate for airline and hour", rule_airline_hour),
+                    ("Logistic regression", p_raw_te),
+                    (f"Model A (chosen: {art['kind']}, calibrated)", p_te)]:
+        for k, v in scores(yt, p).items():
+            comparison.loc[name, k] = v
+    comparison.reset_index().to_csv(T / "model_comparison.csv", index=False)
+    levels = warning_table(y[va], p_va, yt, p_te, rule_airline_hour, art["threshold"])
+    levels.to_csv(T / "model_results_by_level.csv", index=False)
+    test_tables(df, te, p_te, yt)
+
+    b = joblib.load(config.MODELS / "model_b.joblib")
+    fb = df.loc[te, ["ROW_ID", *FEATURES_A]].merge(features.model_b_features(con), on="ROW_ID", how="left")
+    fb[features.MODEL_B_EXTRA] = fb[features.MODEL_B_EXTRA].astype("float32")
+    p_b = b["calibrator"].predict(b["model"].predict_proba(fb[b["features"]])[:, 1])
+    out_b = scores(yt, p_b)
+    out_b.update({f"share_{k}": float(100 * fb[k].mean())
+                  for k in ["prev_status_none", "prev_status_departed", "prev_status_not_yet"]})
+    pd.DataFrame([out_b]).to_csv(T / "model_b_results.csv", index=False)
+
+    level = levels[levels.level.str.startswith("Chosen")].iloc[0]
+    m = {**saved, "test": scores(yt, p_te), "model_b": out_b,
+         "rule2_auc": roc_auc_score(yt, rule_hour), "rule3_auc": roc_auc_score(yt, rule_airline_hour),
+         "caught_per_100_delayed": level.caught_pct, "false_alarms_per_100_warnings": level.false_alarm_pct,
+         "rule3_caught_per_100_delayed_same_count": level.rule_airline_hour_caught_pct,
+         "flagged_share_pct": level.flagged_share_pct, "precision_pct": level.precision_pct}
+    for name, old, new in [("Model A AUC", saved["test"]["auc"], m["test"]["auc"]),
+                           ("Model A caught per 100", saved["caught_per_100_delayed"], m["caught_per_100_delayed"]),
+                           ("Model B AUC", saved["model_b"]["auc"], out_b["auc"]),
+                           ("threshold", saved["threshold"], art["threshold"])]:
+        print(f"[model] frozen rerun, {name}: saved {old:.6f}, now {new:.6f}")
+        if not np.isclose(old, new, rtol=1e-6):
+            raise RuntimeError(f"The frozen model did not reproduce its saved {name}: {old} vs {new}")
+    metrics.update("model", m)
+    print(f"[model] frozen models reproduced in {time.time() - start:.0f}s (nothing was retrained)")
+    return m
+
+
 # ---------------------------------------------------------------- main
 def build_frame(con, train_where: str) -> tuple[pd.DataFrame, dict]:
     sched = features.schedule_features(con)
@@ -114,11 +203,16 @@ def build_frame(con, train_where: str) -> tuple[pd.DataFrame, dict]:
     return df, lookups
 
 
-def run(sample_rows: int | None = None, force: bool = False) -> dict:
-    """Train, choose, calibrate and test the tool; save model and results."""
-    if not force and "model" in metrics.load() and (config.MODELS / "model_a.joblib").exists() and not sample_rows:
+def run(sample_rows: int | None = None, force: bool = False, retrain: bool = False) -> dict:
+    """Test the frozen tool again, or (retrain, or no saved model) train, choose, calibrate and test a new one."""
+    if not force and not retrain and "model" in metrics.load() and (config.MODELS / "model_a.joblib").exists() and not sample_rows:
         print("[model] cached")
         return metrics.load()["model"]
+    saved = metrics.load().get("model")
+    files = [config.MODELS / "model_a.joblib", config.MODELS / "model_b.joblib", T / "model_comparison.csv"]
+    frozen = not retrain and not sample_rows and saved is not None and all(f.exists() for f in files)
+    if frozen:
+        return rerun_frozen(saved)
     start = time.time()
     config.MODELS.mkdir(parents=True, exist_ok=True)
     con = load.connect()
@@ -172,28 +266,7 @@ def run(sample_rows: int | None = None, force: bool = False) -> dict:
     levels = warning_table(y[va], p_va, yt, p_te, rule_airline_hour, threshold)
     levels.to_csv(T / "model_results_by_level.csv", index=False)
 
-    # calibration on the test months
-    bins = pd.qcut(p_te, 10, duplicates="drop")
-    calib = pd.DataFrame({"p": p_te, "y": yt}).groupby(bins, observed=True).agg(
-        mean_predicted=("p", "mean"), actual_rate=("y", "mean"), flights=("y", "size")).reset_index(drop=True)
-    calib.to_csv(T / "model_calibration_test.csv", index=False)
-
-    # performance by airline, airport size and time block (test months)
-    seg = df.loc[te, ["AIRLINE", "ORIGIN_AIRPORT", "dep_hour"]].copy()
-    seg["p"], seg["y"] = p_te, yt
-    ap = pd.read_csv(T / "airport_kpis.csv")[["airport", "size_group"]]
-    seg = seg.merge(ap, left_on="ORIGIN_AIRPORT", right_on="airport", how="left")
-    seg["time_block"] = pd.cut(seg.dep_hour, [-1, 5, 11, 16, 20, 23],
-                               labels=[b[2] for b in config.TIME_BLOCKS]).astype(str)
-    seg_rows = []
-    for dim in ["AIRLINE", "size_group", "time_block"]:
-        for key, g in seg.groupby(dim, observed=True):
-            if g.y.nunique() < 2 or len(g) < 1000:
-                continue
-            seg_rows.append({"dimension": dim, "group": str(key), "flights": len(g), "auc": roc_auc_score(g.y, g.p),
-                             "mean_predicted_pct": 100 * g.p.mean(), "actual_rate_pct": 100 * g.y.mean()})
-    segments = pd.DataFrame(seg_rows)
-    segments.to_csv(T / "model_segments_test.csv", index=False)
+    test_tables(df, te, p_te, yt)
 
     importance = pd.DataFrame({"feature": FEATURES_A, "gain": gbm.booster_.feature_importance("gain")})
     importance["gain_share_pct"] = 100 * importance.gain / importance.gain.sum()
@@ -202,7 +275,7 @@ def run(sample_rows: int | None = None, force: bool = False) -> dict:
 
     # ---- Model B, separately
     b = model_b(con, df, tr, va, te)
-    del df, Xa, seg
+    del df, Xa
     gc.collect()
 
     # ---- second checks (equal training size, month allowed where it can be learned)
@@ -339,7 +412,7 @@ def score_test_flights() -> pd.DataFrame:
     grp[["mean_risk_pct", "actual_delay_rate_pct"]] *= 100
     grp["band"] = np.where(grp.mean_risk_pct >= 100 * art["threshold"], "High",
                            np.where(grp.mean_risk_pct >= 100 * art["avg_risk"], "Medium", "Low"))
-    top = grp.sort_values("mean_risk_pct", ascending=False).head(50)
+    top = grp.sort_values("mean_risk_pct", ascending=False, kind="stable").head(50)
     top.insert(0, "risk_rank", np.arange(1, len(top) + 1))
     top.to_csv(T / "high_risk_flights_test.csv", index=False)
     by_band = grp.groupby("band").apply(lambda g: pd.Series({
@@ -353,7 +426,8 @@ def score_test_flights() -> pd.DataFrame:
 
 if __name__ == "__main__":
     import sys
-    rows = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    run(sample_rows=rows, force=True)
+    args = [a for a in sys.argv[1:] if a != "--retrain"]
+    rows = int(args[0]) if args else None
+    run(sample_rows=rows, force=True, retrain="--retrain" in sys.argv)
     if rows is None:
         score_test_flights()

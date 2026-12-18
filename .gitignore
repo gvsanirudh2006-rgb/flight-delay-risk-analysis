@@ -27,7 +27,7 @@ tableau/data/*.hyper
 # Private session files: never committed
 CLAUDE.md
 PROGRESS.md
-FlightDelays_Claude_Code_Prompt_v2.md
+FlightDelays_Claude_Code_Prompt*.md
 private/
 .tmp/
 prompt_original.md

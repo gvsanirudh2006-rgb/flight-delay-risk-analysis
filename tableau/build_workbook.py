@@ -191,10 +191,10 @@ MODEL_COLUMNS = "\n".join([
     column_xml("threshold", "Risk threshold", "real", "measure", "quantitative", fmt="p0.0%"),
     column_xml("flagged_share_pct", "Share of flights warned about (%)", "real", "measure", "quantitative"),
     column_xml("flagged", "Flights warned about", "integer", "measure", "quantitative"),
-    column_xml("caught_pct", "Delay-risk tool", "real", "measure", "quantitative", fmt="n0"),
+    column_xml("caught_pct", "Tool", "real", "measure", "quantitative", fmt="n0"),
     column_xml("precision_pct", "Warnings that were right (%)", "real", "measure", "quantitative"),
     column_xml("false_alarm_pct", "False alarms per 100 warnings", "real", "measure", "quantitative"),
-    column_xml("rule_airline_hour_caught_pct", "Simple rule (airline + hour)", "real", "measure", "quantitative", fmt="n0"),
+    column_xml("rule_airline_hour_caught_pct", "Simple rule", "real", "measure", "quantitative", fmt="n0"),
     column_xml("rule_airline_hour_precision_pct", "Simple rule: warnings right (%)", "real", "measure", "quantitative"),
 ])
 
@@ -289,7 +289,7 @@ CLICKS = [  # dashboard, sheet that is clicked, field it filters
     ("Airlines and causes", "Airline by month", "airline_name"),
     ("Airlines and causes", "Causes by airline", "airline_name"),
 ]
-NOT_FILTERED = ["High-risk flights", "Model warning levels"]
+NOT_FILTERED = ["High-risk flights", "Model warning levels"]   # the Story-only sheets are never on a clicked dashboard
 
 
 def action_name(i) -> str:
@@ -655,6 +655,21 @@ def build_worksheets(m) -> list:
                f"using={a(inst(DSM, 'sum:flagged_share_pct:qk'))} />"),
         tooltip=tooltip_xml([(f"<[{DSM}].[none:Calc_LevelShort:nk]>", True),
                              (f"<[{DSM}].[:Measure Names]>: <[{DSM}].[Multiple Values]> of every 100 delayed flights", False)])))
+    # the Story version: the same numbers as labelled bars, with room for both names
+    names = f"[{DSM}].[:Measure Names]"
+    sheets.append(worksheet(
+        "Tool vs rule bars", "Delayed flights caught, of every 100",
+        "By how many flights are warned about: the riskiest 5% to 30%, set on Sep-Oct and tested on Nov-Dec 2015",
+        f"({inst(DSM, 'none:Calc_LevelShort:nk')} / {names})", f"[{DSM}].[Multiple Values]", "Bar",
+        [("color", names), ("text", f"[{DSM}].[Multiple Values]")],
+        ["none:level:nk", "none:Calc_LevelShort:nk", "sum:flagged_share_pct:qk", *mm_ci], ds=DSM, extra_filters=mm_filter, shared=False,
+        slices=[names],
+        mark_style=palette(DSM, [(mm_ci[0], LATE), (mm_ci[1], GREY_LIGHT)]) + mark_format(mark_labels_show="true"),
+        table_style=hide_axis(DSM, f"[{DSM}].[Multiple Values]"),
+        sorts=(f"<sort class='computed' column={a(inst(DSM, 'none:Calc_LevelShort:nk'))} direction='ASC' "
+               f"using={a(inst(DSM, 'sum:flagged_share_pct:qk'))} />"),
+        tooltip=tooltip_xml([(f"<[{DSM}].[none:Calc_LevelShort:nk]>", True),
+                             (f"<{names}>: <[{DSM}].[Multiple Values]> of every 100 delayed flights", False)])))
     return sheets
 
 
@@ -701,6 +716,9 @@ def run(text, size=10, bold=False, colour=INK2, newline=False) -> str:
     r = (f"<run{' bold=' + a('true') if bold else ''} fontcolor={a(colour)} fontname={a(FONT_BOLD if bold else FONT)} "
          f"fontsize={a(size)}>{escape(text)}</run>")
     return r + ("<run>Æ&#10;</run>" if newline else "")
+
+
+GAP_LINE = "<run fontsize='5'>Æ&#10;</run>"   # small space between paragraphs
 
 
 def cause_key() -> str:
@@ -806,32 +824,32 @@ def dashboards(m) -> list:
     mm = m["model"]
     note_w = 330
     chart_w = W - 2 * MARGIN - note_w - GAP
-    warn_note = (run("In plain words", 12, True, INK, newline=True)
+    warn_note = (run("In plain words", 12, True, INK, newline=True) + GAP_LINE
                  + run(f"Of every 100 flights that were truly delayed in Nov-Dec 2015, the tool warned about "
-                       f"{mm['caught_per_100_delayed']:.0f}.", 11, newline=True)
+                       f"{mm['caught_per_100_delayed']:.0f}.", 11, newline=True) + GAP_LINE
                  + run(f"Of every 100 warnings, {mm['false_alarms_per_100_warnings']:.0f} were false alarms.", 11,
-                       newline=True)
+                       newline=True) + GAP_LINE
                  + run(f"The simple airline + hour rule, warning on the same number of flights, caught "
-                       f"{mm['rule3_caught_per_100_delayed_same_count']:.0f}.", 11, newline=True)
+                       f"{mm['rule3_caught_per_100_delayed_same_count']:.0f}.", 11, newline=True) + GAP_LINE
                  + run("The tool is a modest step up on the simple rule: use it to rank flights by risk, "
                        "not as a yes/no forecast.", 11))
     d4 = "\n".join([
         header("A booking-time warning beats a simple rule, but only a little",
                "Delay-risk tool tested once on Nov-Dec 2015 flights it never saw. Not affected by filters."),
-        sheet_zone("Model warning levels", MARGIN, KPI_Y, chart_w, H - MARGIN - KPI_Y),
+        sheet_zone("Tool vs rule bars", MARGIN, KPI_Y, chart_w, H - MARGIN - KPI_Y),
         text_zone(warn_note, MARGIN + chart_w + GAP, KPI_Y, note_w, H - MARGIN - KPI_Y, background="#FFF4EC"),
     ])
-    act_note = (run("What to do", 12, True, INK, newline=True)
+    act_note = (run("What to do", 12, True, INK, newline=True) + GAP_LINE
                 + run(f"The riskiest busy route, {routes['worst_route']}, was late {routes['worst_route_rate']:.0f}% "
                       f"of the time ({routes['worst_route_rate_shrunk']:.1f}% after the route-size adjustment "
-                      f"used in the chart).", 11, newline=True)
+                      f"used in the chart).", 11, newline=True) + GAP_LINE
                 + run(f"A late inbound aircraft made a late departure {ko['p_dep_late_given_prev_late']:.0f}% likely, "
-                      f"vs {ko['p_dep_late_given_prev_on_time']:.0f}% after an on-time one.", 11, newline=True)
+                      f"vs {ko['p_dep_late_given_prev_on_time']:.0f}% after an on-time one.", 11, newline=True) + GAP_LINE
                 + run("So: add turn-time buffer on these routes, most of all for evening departures, "
                       "and give travellers on them longer connections.", 11))
     d5 = "\n".join([
         header("Protect turn times on the routes that are late most often",
-               f"Top {TOP_N} routes by Delay Rate, adjusted for route size; routes with about one flight a day."),
+               "Start with evening departures and scheduled turns under 45 minutes. Full year 2015; not affected by filters."),
         sheet_zone("Routes to act on", MARGIN, KPI_Y, chart_w, H - MARGIN - KPI_Y),
         text_zone(act_note, MARGIN + chart_w + GAP, KPI_Y, note_w, H - MARGIN - KPI_Y, background="#FFF4EC"),
     ])
