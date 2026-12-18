@@ -112,7 +112,7 @@ action would move it; agree targets after a trial.
 ## How to run it
 
 ```
-git clone <repository URL>
+git clone https://github.com/gvsanirudh2006-rgb/flight-delay-risk-analysis
 cd flight-delay-risk-analysis
 python -m venv .venv && .venv/Scripts/activate      # Windows; use .venv/bin/activate elsewhere
 pip install -r requirements.txt

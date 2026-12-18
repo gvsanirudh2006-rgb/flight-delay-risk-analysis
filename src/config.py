@@ -35,7 +35,7 @@ DATA_SOURCE_URL = (
 # either still says LINK PENDING.
 LINK_PENDING = "LINK PENDING"
 TABLEAU_URL = "https://public.tableau.com/views/flight_delays_2015/Overview"
-GITHUB_URL = LINK_PENDING
+GITHUB_URL = "https://github.com/gvsanirudh2006-rgb/flight-delay-risk-analysis"
 
 # ---------------------------------------------------------------- definitions
 # Delayed: arrived 15 or more minutes late. Exactly 15 counts as delayed.
