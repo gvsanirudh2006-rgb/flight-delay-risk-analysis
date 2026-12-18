@@ -2,21 +2,21 @@
   "analysis": {
     "airline_adjusted": {
       "adjusted_best": "Alaska Airlines Inc.",
-      "adjusted_best_rate": 14.876775951446655,
-      "adjusted_gap_pp": 11.986053569709673,
+      "adjusted_best_rate": 14.876775951446692,
+      "adjusted_gap_pp": 11.986053569709611,
       "adjusted_worst": "Spirit Air Lines",
-      "adjusted_worst_rate": 26.86282952115633,
+      "adjusted_worst_rate": 26.862829521156304,
       "biggest_mover_better": "Virgin America",
-      "biggest_mover_better_adj": 17.700743438626233,
-      "biggest_mover_better_expected": 20.21900921496374,
+      "biggest_mover_better_adj": 17.70074343862623,
+      "biggest_mover_better_expected": 20.219009214963748,
       "biggest_mover_better_raw": 19.230015673981192,
       "biggest_mover_better_steps": 4,
       "biggest_mover_worse": "Hawaiian Airlines Inc.",
-      "biggest_mover_worse_adj": 19.300773898751473,
-      "biggest_mover_worse_expected": 10.928377445445555,
+      "biggest_mover_worse_adj": 19.300773898751498,
+      "biggest_mover_worse_expected": 10.928377445445541,
       "biggest_mover_worse_raw": 11.333359634933785,
       "biggest_mover_worse_steps": 8,
-      "gap_ratio": 0.652331534906036,
+      "gap_ratio": 0.6523315349060327,
       "raw_gap_pp": 18.374174677046977
     },
     "airlines": {
@@ -33,11 +33,11 @@
       "worst_airline_rate": 29.707534311980762
     },
     "airport_size_adjusted": {
-      "other_adjusted_rate": 17.380600533487474,
-      "top30_adjusted_rate": 19.148034095751292
+      "other_adjusted_rate": 17.38060053348876,
+      "top30_adjusted_rate": 19.148034095750017
     },
     "airports": {
-      "airport_shrink_k": 172.4337231043497,
+      "airport_shrink_k": 172.43372310434964,
       "october_flights_in_airport_results_after": 486165,
       "october_flights_in_airport_results_before": 0,
       "rest_cancel_rate": 1.6652596745688997,
@@ -67,7 +67,7 @@
         "Weather": 54.348938632014594
       },
       "corr_delay_cancel_airports": 0.3953198765172641,
-      "corr_delay_cancel_days": 0.4609628731089688,
+      "corr_delay_cancel_days": 0.460962873108969,
       "top10_days_share_of_cancellations": 21.9916781629656,
       "top_cancel_reason": "Weather",
       "weather_cancel_top2_months": [
@@ -90,14 +90,14 @@
       "share_of_delayed_that_departed_late_pct": 78.1180678910591
     },
     "distance": {
-      "band_adjusted_max": 19.500889654303823,
-      "band_adjusted_min": 18.08132258181356,
-      "long_adjusted_rate": 19.239132908458004,
+      "band_adjusted_max": 19.500889654303844,
+      "band_adjusted_min": 18.08132258181354,
+      "long_adjusted_rate": 19.239132908458057,
       "long_raw_rate": 19.076245007133327,
       "longest_band": "2000-plus",
       "recovered_minutes_longest_band": 10.304396777353745,
       "recovered_minutes_shortest_band": 0.977270964238616,
-      "short_adjusted_rate": 18.364637429805924,
+      "short_adjusted_rate": 18.364637429805917,
       "short_raw_rate": 18.42637827782846,
       "shortest_band": "0000-250"
     },
@@ -123,6 +123,10 @@
       "p_dep_late_first_flight": 10.822967055741984,
       "p_dep_late_given_prev_late": 65.83556023506927,
       "p_dep_late_given_prev_on_time": 12.209466944451636,
+      "same_hour_flights_compared": 639393,
+      "same_hour_rate_after_late": 65.20230906500385,
+      "same_hour_rate_after_on_time": 19.638702157155297,
+      "same_hour_ratio": 3.320092567382188,
       "turn_120plus_prev_late_rate": 34.14771527142153,
       "turn_under45_prev_late_rate": 87.20841343729771
     },
@@ -158,7 +162,7 @@
       "best_route": "SLC-RDM",
       "best_route_rate": 3.8580246913580245,
       "route_min_flights": 365,
-      "route_shrink_k": 66.61332291392957,
+      "route_shrink_k": 66.61332291392958,
       "routes_365plus": 3336,
       "routes_total": 4696,
       "share_flights_on_365plus_routes": 96.56521246747123,

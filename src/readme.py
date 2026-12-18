@@ -71,6 +71,8 @@ def build() -> str:
     dash = f"**Interactive dashboard (Tableau Public):** {viz}"
     if viz == config.LINK_PENDING:
         dash += " (not yet published; the workbook is `tableau/flight_delays_2015.twbx`)"
+    else:
+        dash += "\n\n![Overview page of the published dashboard](tableau/web_screenshot.png)"
     clone = "<repository URL>" if repo == config.LINK_PENDING else repo
     hyp_rows = "\n".join(f"| {v['id']} | {v['topic']} | {v['verdict']} | {v['evidence']} |" for v in verdicts())
 
@@ -99,7 +101,7 @@ delays start.
   {pax['central']} passengers per flight ({imp['passengers_warned_per_month_low'] / 1e6:.1f} to
   {imp['passengers_warned_per_month_high'] / 1e6:.1f} million at {pax['low']} to {pax['high']}).
 - The cost: {mm['false_alarms_per_100_warnings']:.0f} of every 100 warnings are false alarms (about
-  {imp['false_alarms_per_month']:,.0f} a month).
+  {imp['false_alarms_per_month']:,.0f} a month). Picking flights at random would give {100 - 100 * mm['test_actual_rate']:.0f}.
 - A simple rule (each airline's delay rate at that hour), warning on the same number of flights, caught
   {mm['rule3_caught_per_100_delayed_same_count']:.0f} of 100. The tool's extra catch is about
   {imp['extra_vs_rule_flights_per_month']:,.0f} delayed flights (about {imp['extra_passengers_vs_rule_per_month_central']:,.0f}
@@ -122,10 +124,12 @@ twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in ot
    Times stored as plain numbers were turned into real times in each airport's time zone.
 2. **Fixed the rules first:** delayed = arrived 15+ minutes late; Delay Rate counts completed, non-diverted
    flights; diverted flights are reported separately ({k['diversion_rate']:.2f}%). Every rate is a ratio of sums.
-3. **Analysed** delays by airline, airport, route, month, weekday, hour and distance, and checked that each
-   pattern survives allowing for the others (for example, airlines compared on the same airports and hours).
+3. **Analysed** delays by airline, airport, route, month, weekday, hour and distance. The airline, airport-size
+   and distance patterns were checked again after allowing for schedule differences, and the knock-on pattern by
+   comparing flights at the same airport, day and hour.
    I followed each aircraft through its day to measure knock-on delays.
 4. **Wrote 8 hypotheses before the analysis** (`outputs/hypotheses.md`) and judged them by rules fixed in advance.
+   An early draft dashboard of the same data had been seen by then, so they are not a blind test.
 5. **Built the warning tool** from facts known at booking time only (airline, airports, date, scheduled
    hour, distance), trained on Jan-Aug, tuned on Sep-Oct, and tested once on Nov-Dec. It is compared with
    three simple rules; a test fails the build if any after-departure field is used.
@@ -144,6 +148,8 @@ twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in ot
   {ko['p_dep_late_given_prev_late']:.0f}% of departures left late, against {ko['p_dep_late_given_prev_on_time']:.0f}%
   after an on-time one. When a late aircraft had a scheduled turn under 45 minutes,
   {ko['turn_under45_prev_late_rate']:.0f}% of departures left late, against {ko['turn_120plus_prev_late_rate']:.0f}% with two hours or more.
+  Bad days explain only part of this: among flights leaving the same airport on the same day in the same hour, it was
+  {ko['same_hour_rate_after_late']:.0f}% against {ko['same_hour_rate_after_on_time']:.0f}%.
 - **Airlines differ widely, even on equal terms.** Raw Delay Rates ran from {al['best_airline_rate']:.0f}%
   ({al['best_airline']}) to {al['worst_airline_rate']:.0f}% ({al['worst_airline']}). Allowing for where and
   when each airline flies, the gap narrows from {aa['raw_gap_pp']:.0f} to {aa['adjusted_gap_pp']:.0f} points:
@@ -207,6 +213,8 @@ the flights again with the saved models and stops if the results do not repeat.
 
 ## Limits
 
+- The patterns are links in the records, not proof that changing one thing would remove the delay. Trial the buffer first.
+- "Weather" counts extreme weather only; milder weather is recorded under air traffic and airport operations.
 - 2015 only; airline names and networks have changed since.
 - Passenger numbers are estimated from national totals, not measured on these flights.
 - Delay causes are recorded only for delayed flights, as reported by the airlines.

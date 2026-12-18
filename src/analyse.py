@@ -468,6 +468,23 @@ def knock_on(con) -> dict:
         GROUP BY ALL ORDER BY 1, 2""")
     _save(turn, "knock_on_turn_time")
 
+    # Is it only bad days? Compare flights leaving the same airport on the same date in the same scheduled
+    # hour, so weather and congestion there are shared. Weighted by the flights whose previous flight left late.
+    same = _q(con, """WITH cells AS (
+            SELECT f.ORIGIN_AIRPORT, f.FLIGHT_DATE, f.SCHED_DEP_HOUR,
+                count(*) FILTER (WHERE c.prev_dep_late) AS n_late, count(*) FILTER (WHERE NOT c.prev_dep_late) AS n_on,
+                count(*) FILTER (WHERE c.prev_dep_late AND c.DEP_LATE) AS late_after_late,
+                count(*) FILTER (WHERE NOT c.prev_dep_late AND c.DEP_LATE) AS late_after_on
+            FROM chains c JOIN flights f USING (ROW_ID)
+            WHERE c.prev_row_id IS NOT NULL AND c.prev_dep_late IS NOT NULL AND c.DEPARTURE_DELAY IS NOT NULL
+            GROUP BY ALL)
+        SELECT sum(n_late)::BIGINT AS flights_compared,
+            100.0 * sum(late_after_late) / sum(n_late) AS rate_after_late,
+            100.0 * sum(n_late * late_after_on / n_on) / sum(n_late) AS rate_after_on_time
+        FROM cells WHERE n_late > 0 AND n_on > 0""")
+    _save(same, "knock_on_same_airport_day_hour")
+    same = same.iloc[0]
+
     integrity = _q(con, """SELECT count(*) FILTER (WHERE prev_destination = ORIGIN_AIRPORT) AS linked,
         count(*) AS with_prev FROM chains WHERE prev_row_id IS NOT NULL""").iloc[0]
     f6 = fade[fade.position == 6].set_index("first_leg_dep_late")
@@ -479,6 +496,9 @@ def knock_on(con) -> dict:
         "p_dep_late_first_flight": overall.loc["No earlier flight", "rate"],
         "knock_on_ratio": p_late / p_on,
         "knock_on_gap_pp": p_late - p_on,
+        "same_hour_flights_compared": int(same.flights_compared),
+        "same_hour_rate_after_late": same.rate_after_late, "same_hour_rate_after_on_time": same.rate_after_on_time,
+        "same_hour_ratio": same.rate_after_late / same.rate_after_on_time,
         "chain_link_integrity_pct": 100 * integrity.linked / integrity.with_prev,
         "chained_flights_with_previous": int(integrity.with_prev),
         "fade_pos2_after_late_first": f2.loc[True, "dep_late_rate"], "fade_pos2_after_ontime_first": f2.loc[False, "dep_late_rate"],

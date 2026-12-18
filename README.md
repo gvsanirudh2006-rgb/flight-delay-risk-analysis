@@ -2,6 +2,8 @@
 
 **Interactive dashboard (Tableau Public):** https://public.tableau.com/views/flight_delays_2015/Overview
 
+![Overview page of the published dashboard](tableau/web_screenshot.png)
+
 Full report: `NL_FlightDelays.pdf`. Walk-through notebook: `NL_FlightDelays.ipynb`.
 Data: US domestic flights, 2015 (5,819,079 scheduled flights).
 
@@ -23,7 +25,7 @@ delays start.
   86 passengers per flight (2.4 to
   3.2 million at 75 to 100).
 - The cost: 73 of every 100 warnings are false alarms (about
-  83,593 a month).
+  83,593 a month). Picking flights at random would give 82.
 - A simple rule (each airline's delay rate at that hour), warning on the same number of flights, caught
   33 of 100. The tool's extra catch is about
   2,256 delayed flights (about 194,013
@@ -46,10 +48,12 @@ twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in ot
    Times stored as plain numbers were turned into real times in each airport's time zone.
 2. **Fixed the rules first:** delayed = arrived 15+ minutes late; Delay Rate counts completed, non-diverted
    flights; diverted flights are reported separately (0.27%). Every rate is a ratio of sums.
-3. **Analysed** delays by airline, airport, route, month, weekday, hour and distance, and checked that each
-   pattern survives allowing for the others (for example, airlines compared on the same airports and hours).
+3. **Analysed** delays by airline, airport, route, month, weekday, hour and distance. The airline, airport-size
+   and distance patterns were checked again after allowing for schedule differences, and the knock-on pattern by
+   comparing flights at the same airport, day and hour.
    I followed each aircraft through its day to measure knock-on delays.
 4. **Wrote 8 hypotheses before the analysis** (`outputs/hypotheses.md`) and judged them by rules fixed in advance.
+   An early draft dashboard of the same data had been seen by then, so they are not a blind test.
 5. **Built the warning tool** from facts known at booking time only (airline, airports, date, scheduled
    hour, distance), trained on Jan-Aug, tuned on Sep-Oct, and tested once on Nov-Dec. It is compared with
    three simple rules; a test fails the build if any after-departure field is used.
@@ -68,6 +72,8 @@ twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in ot
   66% of departures left late, against 12%
   after an on-time one. When a late aircraft had a scheduled turn under 45 minutes,
   87% of departures left late, against 34% with two hours or more.
+  Bad days explain only part of this: among flights leaving the same airport on the same day in the same hour, it was
+  65% against 20%.
 - **Airlines differ widely, even on equal terms.** Raw Delay Rates ran from 11%
   (Hawaiian Airlines Inc.) to 30% (Spirit Air Lines). Allowing for where and
   when each airline flies, the gap narrows from 18 to 12 points:
@@ -144,6 +150,8 @@ the flights again with the saved models and stops if the results do not repeat.
 
 ## Limits
 
+- The patterns are links in the records, not proof that changing one thing would remove the delay. Trial the buffer first.
+- "Weather" counts extreme weather only; milder weather is recorded under air traffic and airport operations.
 - 2015 only; airline names and networks have changed since.
 - Passenger numbers are estimated from national totals, not measured on these flights.
 - Delay causes are recorded only for delayed flights, as reported by the airlines.

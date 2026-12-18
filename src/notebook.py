@@ -140,7 +140,7 @@ log[[c for c in log.columns if c.lower() in ("id", "problem", "title", "rows_aff
         md("""## 3. Analysis
 
 Hypotheses were written down with fixed judging rules (`outputs/hypotheses.md`); the verdicts come at the end of
-this section.
+this section. An early draft dashboard of the same data had been seen by then, so they are not a blind test.
 
 ### The headline numbers"""),
         code('''
@@ -188,6 +188,9 @@ show_chart("fig08"); show_chart("fig09")
 say(f"After a late previous departure, **{ko['p_dep_late_given_prev_late']:.0f}%** of flights left late, against "
     f"**{ko['p_dep_late_given_prev_on_time']:.0f}%** after an on-time one. With a late inbound aircraft and a turn under 45 "
     f"minutes, **{ko['turn_under45_prev_late_rate']:.0f}%** left late.")
+say(f"Is it only bad days? Among flights leaving the same airport on the same day in the same hour, it was "
+    f"**{ko['same_hour_rate_after_late']:.0f}%** against **{ko['same_hour_rate_after_on_time']:.0f}%** "
+    f"({ko['same_hour_ratio']:.1f} times), so the pattern shrinks but stays.")
 '''),
         md("### Routes and airports"),
         code('''

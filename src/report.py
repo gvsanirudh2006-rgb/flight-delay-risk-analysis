@@ -121,9 +121,10 @@ def story(m) -> list:
             f"<b>Delays spread from plane to plane.</b> After a late previous flight by the same aircraft, "
             f"{ko['p_dep_late_given_prev_late']:.0f}% of flights left late, against {ko['p_dep_late_given_prev_on_time']:.0f}% otherwise. "
             f"Late aircraft is the largest recorded cause ({cs['Late aircraft']:.0f}% of delay minutes).",
-            f"<b>Time of day matters most.</b> Evening flights were late {t['evening_vs_morning_ratio']:.1f} times as often as early-morning ones.",
+            f"<b>Time of day matters far more than weekday.</b> Evening flights were late {t['evening_vs_morning_ratio']:.1f} times as often as early-morning ones.",
             f"<b>The warning tool helps, modestly.</b> On flights it had never seen it caught {caught:.0f} of every 100 delayed flights; "
-            f"a simple rule caught {rule:.0f}. {false:.0f} of every 100 warnings were false alarms.",
+            f"a simple rule caught {rule:.0f}. {false:.0f} of every 100 warnings were false alarms, against "
+            f"{100 - 100 * mm['test_actual_rate']:.0f} when picking at random.",
             "<b>First action:</b> add buffer to aircraft turns under 45 minutes, starting with evening departures."])]),
 
         p("1. Business context", H1),
@@ -161,8 +162,9 @@ def story(m) -> list:
         p("3. Analysis", H1),
         chart("fig02", f"Flights leaving at 17:00 or later were late {t['evening_delay_rate']:.0f}% of the time, against "
               f"{t['early_morning_delay_rate']:.0f}% before 08:00. No weekday is more than {t['weekday_max_abs_gap_pp']:.1f} points from the yearly rate.", p("When: delays build through the day", H2)),
-        chart("fig08", f"A flight is {ko['knock_on_ratio']:.1f} times as likely to leave late when the aircraft's previous flight did. This helps "
-              "explain why delays grow from morning to evening.", p("Why: delay passes from one flight to the next", H2), p("Each aircraft was followed through its day, linking every flight to the same aircraft's previous one.")),
+        chart("fig08", f"A flight is {ko['knock_on_ratio']:.1f} times as likely to leave late when the aircraft's previous flight did. Bad days "
+              f"explain only part of this: among flights leaving the same airport on the same day in the same hour, {ko['same_hour_rate_after_late']:.0f}% left "
+              f"late against {ko['same_hour_rate_after_on_time']:.0f}%, still {ko['same_hour_ratio']:.1f} times. It helps explain why delays grow through the day.", p("Why: delay passes from one flight to the next", H2), p("Each aircraft was followed through its day, linking every flight to the same aircraft's previous one.")),
         chart("fig09", f"Short turns pass the delay on. With a late inbound aircraft, {ko['turn_under45_prev_late_rate']:.0f}% of departures left late after a "
               f"scheduled turn under 45 minutes, against {ko['turn_120plus_prev_late_rate']:.0f}% after two hours or more. These groups differ in other ways "
               "too, so a trial should confirm how much extra buffer helps."),
@@ -189,7 +191,9 @@ def story(m) -> list:
         chart("fig10", f"A late departure usually means a late arrival: only {on_time:.0f}% of flights that left 15 or more minutes late still arrived on "
               f"time. Longer flights win back more minutes, but not enough to be late less often.",
               p("Can a late flight make up time in the air?", H2)),
-        KeepTogether([p("Were the first expectations right?", H2), table(["Expectation", "Verdict", "Evidence"],
+        KeepTogether([p("Were the first expectations right?", H2),
+              p("These were written before the analysis, with fixed rules for judging them. An early draft dashboard of the same data "
+                "had been seen by then, so they are not a blind test."), table(["Expectation", "Verdict", "Evidence"],
               [[f"{v['id']} {escape(v['topic'])}", f"<b>{v['verdict']}</b>", escape(v["evidence"])] for v in verdicts()], [1.35, 0.95, 4.0])]),
         Spacer(1, 10),
 
@@ -203,7 +207,8 @@ def story(m) -> list:
             "tested once on November and December. Shuffling flights at random looks better but lets a model learn from the days it is tested on.",
             f"<b>When it warns:</b> at a risk of {100 * mm['threshold']:.0f}% or more, set to the riskiest fifth of September and October flights."]),
         chart("fig13", f"Warning on {mm['flagged_share_pct']:.0f}% of flights, the tool caught <b>{caught:.0f} of every 100 delayed flights</b>. The best simple rule (an "
-              f"airline's past delay rate at that hour), warning on the same number, caught {rule:.0f}. Of every 100 warnings, <b>{false:.0f} were false alarms</b>."),
+              f"airline's past delay rate at that hour), warning on the same number, caught {rule:.0f}. Of every 100 warnings, <b>{false:.0f} were false alarms</b>; "
+              f"picking flights at random would give {100 - 100 * mm['test_actual_rate']:.0f}."),
         table(["Method", "AUC (0.5 = guessing, 1 = perfect)"], [
             ["Every flight on time", f"{mm['rule1_auc']:.3f}"], ["Past delay rate for the hour", f"{mm['rule2_auc']:.3f}"],
             ["Past delay rate for the airline and hour", f"{mm['rule3_auc']:.3f}"], ["<b>The warning tool</b>", f"<b>{test['auc']:.3f}</b>"],
