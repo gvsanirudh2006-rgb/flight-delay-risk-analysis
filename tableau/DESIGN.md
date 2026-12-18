@@ -31,7 +31,7 @@ The Story's points 4 and 5 use two small dashboards ("Story - warning tool",
 | Findings (Overview only) | 208 | 96 | Full-year headline findings as text, labelled "not affected by filters" |
 | Main | 208 (316 on Overview) | to 784 | Charts; the most important chart gets the most space |
 
-- **Overview:** delay map (560 px wide) and the Top 15 high-risk routes.
+- **Overview:** delay map, Top 10 high-risk routes (ranked after all filters) and the Top 10 high-risk flights.
 - **Airlines and causes:** airline x month heatmap (600 px) with its colour legend below; cause share by airline, with a colour key below.
 - **When delays build:** weekday x hour heatmap across the full width; under it, knock-on (two bars) and the warning-tool comparison.
 
@@ -76,6 +76,11 @@ One family: Tableau Book / Tableau Semibold.
 
 ## Known limits
 
-- No click-to-filter actions; filtering is by the six filter cards.
+- Click to filter: an airport on the map (Overview) or an airline in either chart (Airlines and causes) filters
+  the rest of that dashboard, KPI tiles included. Clicking the same mark again clears it; each dashboard's side
+  panel says how to reset. Clicks do not carry over to another dashboard; the six filter lists do.
+- "Highest-risk flights" and "Tool vs simple rule" are fixed Nov-Dec 2015 test results and do not follow filters;
+  both say so on the dashboard.
+- The map opens on the 48 contiguous states; zoom out for Alaska, Hawaii and Puerto Rico.
 - Desktop Tableau on a high-DPI screen draws text about 1.5 times larger relative to the layout; the layout was
   checked at that scale so it also fits at normal scale.

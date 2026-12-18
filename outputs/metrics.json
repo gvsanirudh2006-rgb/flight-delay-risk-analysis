@@ -309,20 +309,28 @@
     "very_early_dep": 284
   },
   "impact": {
-    "assumed_passengers_per_flight": {
-      "central": 100,
-      "high": 150,
-      "low": 75
-    },
     "completed_flights_per_month": 476167.3333333333,
     "delayed_flights_per_month": 88619.91666666667,
-    "extra_passengers_vs_rule_per_month_central": 224537.893229276,
-    "extra_passengers_vs_rule_per_month_high": 336806.83984391403,
+    "extra_passengers_vs_rule_per_month_central": 193102.58817717736,
+    "extra_passengers_vs_rule_per_month_high": 224537.893229276,
     "extra_passengers_vs_rule_per_month_low": 168403.41992195701,
     "extra_vs_rule_flights_per_month": 2245.37893229276,
     "false_alarms_per_month": 83593.04195830705,
-    "passengers_warned_per_month_central": 3179223.557105267,
-    "passengers_warned_per_month_high": 4768835.335657901,
+    "passengers_per_flight": {
+      "central": 86,
+      "high": 100,
+      "low": 75
+    },
+    "passengers_per_flight_calculated": 86.38574548342267,
+    "passengers_source": {
+      "all_flights_thousands": 9526.0,
+      "domestic_passengers_millions": 696.2,
+      "international_flights_thousands": 1466.8,
+      "title": "2015 U.S.-Based Airline Traffic Data",
+      "url": "https://www.bts.gov/newsroom/2015-us-based-airline-traffic-data"
+    },
+    "passengers_warned_per_month_central": 2734132.25911053,
+    "passengers_warned_per_month_high": 3179223.557105267,
     "passengers_warned_per_month_low": 2384417.6678289506,
     "warned_delayed_flights_per_month": 31792.23557105267,
     "warnings_per_month": 114262.19805296518

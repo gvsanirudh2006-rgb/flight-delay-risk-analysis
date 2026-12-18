@@ -1,22 +1,15 @@
-"""Write README.md from saved results (outputs/metrics.json, outputs/tables, release.json).
+"""Write README.md from saved results (outputs/metrics.json, outputs/tables, links in src/config.py).
 
 No result is typed into the README by hand: every number below is read from the files
 that run_all.py saves, so the README always matches the latest run.
 """
 import csv
-import json
 
 from src import config, metrics
 
-RELEASE = config.ROOT / "release.json"
 _NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
 MONTHS = {**{i + 1: n for i, n in enumerate(_NAMES)}, **{n[:3]: n for n in _NAMES}}   # 2 or "Feb" -> "February"
-
-
-def release() -> dict:
-    """Public links, filled in only after the owner publishes (empty until then)."""
-    return json.loads(RELEASE.read_text(encoding="utf-8")) if RELEASE.exists() else {}
 
 
 def verdicts() -> list:
@@ -24,24 +17,61 @@ def verdicts() -> list:
         return list(csv.DictReader(f))
 
 
+def actions(m) -> list[dict]:
+    """What to do, who owns it, what starts it and how to tell it worked (also used by the notebook and PDF)."""
+    a, mm = m["analysis"], m["model"]
+    ko, al = a["knock_on"], a["airlines"]
+    worst_name, worst_month = al["worst_airline_month"].split(", ")
+    return [
+        {"action": "Protect short turns: add buffer to scheduled turns under 45 minutes, evening departures first",
+         "owner": "Airline partners' schedule planners, with the Operations Analytics Lead",
+         "trigger": "A turn under 45 minutes at 17:00 or later, or on a Top 10 route in the dashboard",
+         "measure": f"Share leaving late when the inbound aircraft is late, for turns under 45 minutes (now {ko['turn_under45_prev_late_rate']:.0f}%)"},
+        {"action": "Send day-of-travel alerts, using the two-hour version of the tool",
+         "owner": "Product Manager",
+         "trigger": "Two hours before departure, when the inbound aircraft is already running late",
+         "measure": f"Delayed flights caught per 100 and false alarms per 100 warnings (booking-time tool now "
+                    f"{mm['caught_per_100_delayed']:.0f} and {mm['false_alarms_per_100_warnings']:.0f})"},
+        {"action": "Offer an earlier flight at booking, worded as a higher chance of delay, not a forecast",
+         "owner": "Product Manager",
+         "trigger": "The booking-time tool rates the flight High risk",
+         "measure": f"Delay Rate of travellers who switch, against High-risk flights (now "
+                    f"{m['model_bands']['High']['actual_delay_rate_pct']:.0f}%)"},
+        {"action": "Review the worst airline-months with partners, comparing like with like",
+         "owner": "Airline Partnerships team",
+         "trigger": "An airline's monthly Delay Rate is well above what its airports, hours and season explain",
+         "measure": f"That airline's Delay Rate in the same month next year (worst in 2015: "
+                    f"{worst_name.split(' ')[0]} in {MONTHS[worst_month]}, {al['worst_airline_month_rate']:.0f}%)"},
+        {"action": "Check and recalibrate the tool before relying on it in a new season",
+         "owner": "Operations Analytics team",
+         "trigger": "Each month end, or when actual and predicted delay rates drift apart",
+         "measure": "Gap between predicted and actual Delay Rate for each risk band"},
+    ]
+
+
+def actions_markdown(m) -> str:
+    rows = "\n".join(f"| {i}. {x['action']} | {x['owner']} | {x['trigger']} | {x['measure']} |"
+                     for i, x in enumerate(actions(m), 1))
+    return f"| Action | Owner | Trigger | Success measure |\n|---|---|---|---|\n{rows}"
+
+
 def build() -> str:
     m = metrics.load()
     a, mm, imp, d = m["analysis"], m["model"], m["impact"], m["data"]
     k, t, ko, aa = a["kpis"], a["time"], a["knock_on"], a["airline_adjusted"]
     c, ap, rt, al = a["causes"], a["airports"], a["routes"], a["airlines"]
-    bands, test, pax = m["model_bands"], mm["test"], imp["assumed_passengers_per_flight"]
-    rel = release()
-    viz = rel.get("tableau_url")
-    repo = rel.get("github_url")
+    bands, test, pax = m["model_bands"], mm["test"], imp["passengers_per_flight"]
+    bts = imp["passengers_source"]
+    viz, repo = config.TABLEAU_URL, config.GITHUB_URL
     cs = k["cause_share"]
     right = sum(v["verdict"] == "Right" for v in verdicts())
     partly = sum(v["verdict"] == "Partly right" for v in verdicts())
     wrong = [v for v in verdicts() if v["verdict"] == "Wrong"]
 
-    dash = (f"**Interactive dashboard (Tableau Public):** {viz}" if viz else
-            "**Interactive dashboard (Tableau Public):** not yet published. The workbook is in "
-            "`tableau/flight_delays_2015.twbx`; the link will be added here once it is published.")
-    clone = repo or "<repository URL>"
+    dash = f"**Interactive dashboard (Tableau Public):** {viz}"
+    if viz == config.LINK_PENDING:
+        dash += " (not yet published; the workbook is `tableau/flight_delays_2015.twbx`)"
+    clone = "<repository URL>" if repo == config.LINK_PENDING else repo
     hyp_rows = "\n".join(f"| {v['id']} | {v['topic']} | {v['verdict']} | {v['evidence']} |" for v in verdicts())
 
     return f"""# Flight delay risk: what goes wrong, why, and an early warning
@@ -65,7 +95,7 @@ delays start.
 - The warning tool, tested once on Nov-Dec 2015 flights it had never seen, flagged {mm['flagged_share_pct']:.0f}% of
   flights and caught **{mm['caught_per_100_delayed']:.0f} of every 100 delayed flights**. At that rate it would give
   early warning on about **{imp['warned_delayed_flights_per_month']:,.0f} delayed flights a month**, which is about
-  **{imp['passengers_warned_per_month_central'] / 1e6:.1f} million passengers a month** at an assumed
+  **{imp['passengers_warned_per_month_central'] / 1e6:.1f} million passengers a month** at
   {pax['central']} passengers per flight ({imp['passengers_warned_per_month_low'] / 1e6:.1f} to
   {imp['passengers_warned_per_month_high'] / 1e6:.1f} million at {pax['low']} to {pax['high']}).
 - The cost: {mm['false_alarms_per_100_warnings']:.0f} of every 100 warnings are false alarms (about
@@ -75,7 +105,12 @@ delays start.
   {imp['extra_vs_rule_flights_per_month']:,.0f} delayed flights (about {imp['extra_passengers_vs_rule_per_month_central']:,.0f}
   passengers) a month. That gain is real but small.
 
-Assumptions: the data holds no passenger counts, so passengers per flight is assumed; a month is one
+Where {pax['central']} comes from: the flight data holds no passenger counts, so this is our own calculation from
+US Bureau of Transportation Statistics totals, [{bts['title']}]({bts['url']}):
+{bts['domestic_passengers_millions']:,.1f} million domestic passengers / ({bts['all_flights_thousands']:,.1f} - {bts['international_flights_thousands']:,.1f}) thousand domestic flights =
+{imp['passengers_per_flight_calculated']:.1f}. It covers all US airlines, not only the {d['airlines']} in this data. {pax['low']} and {pax['high']} are assumptions.
+
+Other assumptions: a month is one
 twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in other months.
 
 ## 3. What did you do?
@@ -132,16 +167,10 @@ twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in ot
 
 ## 5. What should someone do about it?
 
-1. **Protect turn times.** Late aircraft is the largest cause and short turns pass delay on. Add buffer to
-   turns under 45 minutes, most of all for evening departures and on the high-risk routes in the dashboard.
-2. **Warn on the day, not only at booking.** The booking-time tool ranks risk but misses most delays. Use the
-   day-of-travel version (inbound aircraft status, two hours ahead) to send alerts; keep the booking-time
-   score for planning and for offering earlier flights.
-3. **Steer travellers with tight connections to morning flights,** where delays are rarest.
-4. **Review the worst airline-month pairs with partners** ({al['worst_airline_month']}: {al['worst_airline_month_rate']:.0f}%
-   late) using the adjusted comparison, so airlines are not blamed for their airports or hours.
-5. **Retrain before each season:** the Nov-Dec test months ran later than the tool expected, so recalibrate
-   monthly.
+{actions_markdown(m)}
+
+"Now" is the 2015 figure to beat. No target size is given, because this data cannot show how far each
+action would move it; agree targets after a trial.
 
 ## How to run it
 
@@ -175,7 +204,7 @@ python predict.py --airline DL --origin ATL --destination LGA --date 2015-12-18 
 ## Limits
 
 - 2015 only; airline names and networks have changed since.
-- Passenger numbers are assumed, not measured.
+- Passenger numbers are estimated from national totals, not measured on these flights.
 - Delay causes are recorded only for delayed flights, as reported by the airlines.
 - The booking-time tool is honest but weak (AUC {test['auc']:.2f}); it ranks risk and should not be read as a yes/no forecast.
 """

@@ -73,6 +73,21 @@ def route_risk() -> pd.DataFrame:
     return r[keep]
 
 
+def high_risk_flights() -> pd.DataFrame:
+    """The riskiest recurring Nov-Dec flights by the saved tool's score, with what actually happened.
+
+    The source table has one row per scheduled departure time; a flight whose time moved by
+    a few minutes is kept once (its highest-risk row).
+    """
+    f = pd.read_csv(config.TABLES / "high_risk_flights_test.csv", dtype={"SCHEDULED_DEPARTURE": str})
+    f = f.drop_duplicates(["AIRLINE", "FLIGHT_NUMBER", "ORIGIN_AIRPORT", "DESTINATION_AIRPORT"]).copy()
+    t = f.SCHEDULED_DEPARTURE.str.zfill(4)
+    f["flight"] = f.AIRLINE + " " + f.FLIGHT_NUMBER.astype(str) + " " + f.ORIGIN_AIRPORT + "-" + f.DESTINATION_AIRPORT
+    f["departs"] = t.str[:2] + ":" + t.str[2:]
+    f["flight_rank"] = range(1, len(f) + 1)
+    return f[["flight_rank", "flight", "departs", "flights", "mean_risk_pct", "actual_delay_rate_pct", "band"]]
+
+
 def model_results() -> pd.DataFrame:
     return pd.read_csv(config.TABLES / "model_results_by_level.csv")
 
@@ -120,7 +135,8 @@ def run() -> dict:
     summary["airline_name"] = summary.airline_name.map(short)
     airlines["short_name"] = airlines.name.map(short)
     frames = {"flights_summary": summary, "airports": airports, "airlines": airlines,
-              "route_risk": route_risk(), "model_results": model_results()}
+              "route_risk": route_risk(), "model_results": model_results(),
+              "high_risk_flights": high_risk_flights()}
     paths = {}
     for name, df in frames.items():
         p = OUT / f"{name}.csv"
@@ -128,7 +144,8 @@ def run() -> dict:
         paths[name] = p
     totals = control_totals(summary)
     write_hyper({"flights_summary": (summary, paths["flights_summary"])}, OUT / "flights_summary.hyper")
-    write_hyper({n: (frames[n], paths[n]) for n in ["airports", "airlines", "route_risk", "model_results"]},
+    write_hyper({n: (frames[n], paths[n]) for n in ["airports", "airlines", "route_risk", "model_results",
+                                                     "high_risk_flights"]},
                 OUT / "lookups.hyper")
     # CSVs over the commit limit are committed zipped instead
     for p in OUT.glob("*.csv"):

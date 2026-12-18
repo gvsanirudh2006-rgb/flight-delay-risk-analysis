@@ -1,8 +1,10 @@
 """Estimate the business impact of the delay warning, from saved results only.
 
-The flight records hold no passenger counts, so passengers per flight is an
-ASSUMPTION, stated here and in every place the result is quoted. A low, central
-and high value are used to show how much the answer depends on it.
+The flight records hold no passenger counts. The central value is our own
+calculation from published US Bureau of Transportation Statistics (BTS) totals for
+2015: domestic passengers / (all flights - international flights). It covers every
+US airline in scheduled service, not only the 14 in this data. The low and high
+values (75 and 100) are ASSUMPTIONS that show how much the answer depends on it.
 
 Other assumptions, also stated in the README and report:
 - a month = one twelfth of the 2015 completed (measured) flights;
@@ -13,7 +15,16 @@ Saves metrics["impact"].
 """
 from src import metrics
 
-PASSENGERS_PER_FLIGHT = {"low": 75, "central": 100, "high": 150}   # assumption, not data
+BTS_2015 = {   # figures read from the BTS page below (preliminary data, scheduled service, US airlines)
+    "title": "2015 U.S.-Based Airline Traffic Data",
+    "url": "https://www.bts.gov/newsroom/2015-us-based-airline-traffic-data",
+    "domestic_passengers_millions": 696.2,
+    "all_flights_thousands": 9526.0,
+    "international_flights_thousands": 1466.8,
+}
+BTS_PASSENGERS_PER_FLIGHT = (BTS_2015["domestic_passengers_millions"] * 1000
+                             / (BTS_2015["all_flights_thousands"] - BTS_2015["international_flights_thousands"]))
+PASSENGERS_PER_FLIGHT = {"low": 75, "central": round(BTS_PASSENGERS_PER_FLIGHT), "high": 100}
 
 
 def run() -> dict:
@@ -26,7 +37,9 @@ def run() -> dict:
     warnings_per_month = flights_per_month * mm["flagged_share_pct"] / 100
 
     out = {
-        "assumed_passengers_per_flight": PASSENGERS_PER_FLIGHT,
+        "passengers_per_flight": PASSENGERS_PER_FLIGHT,
+        "passengers_per_flight_calculated": BTS_PASSENGERS_PER_FLIGHT,
+        "passengers_source": BTS_2015,
         "completed_flights_per_month": flights_per_month,
         "delayed_flights_per_month": delayed_per_month,
         "warned_delayed_flights_per_month": delayed_per_month * caught,
@@ -40,7 +53,7 @@ def run() -> dict:
     metrics.update("impact", out)
     print(f"[impact] about {out['warned_delayed_flights_per_month']:,.0f} delayed flights a month warned; "
           f"{out['passengers_warned_per_month_central']:,.0f} passengers at "
-          f"{PASSENGERS_PER_FLIGHT['central']} a flight (assumed)")
+          f"{PASSENGERS_PER_FLIGHT['central']} a flight (from BTS totals)")
     return out
 
 

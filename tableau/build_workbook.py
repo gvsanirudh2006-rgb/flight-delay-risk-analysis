@@ -10,6 +10,7 @@ Run: python -m tableau.build_workbook   (after python -m src.tableau_extracts)
 import re
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
 from src import config, metrics
@@ -21,12 +22,14 @@ TWB_NAME = "flight_delays_2015.twb"
 
 DS = "federated.flights2015"
 DSM = "federated.model2015"
+DSF = "federated.riskflights2015"
+TOP_N = 10                             # bars in the route and flight lists
 W, H = 1200, 800                       # dashboard size, px (DESIGN.md)
 MARGIN, GAP, SIDE = 16, 12, 216
 HEAD_H = 76                            # header band (title + subtitle)
-KPI_Y, KPI_H = 92, 104                 # KPI tiles
-FIND_Y, FIND_H = 208, 96               # findings text (Overview)
-MAIN_Y = 208                           # main band start when there is no findings row
+KPI_Y, KPI_H = 92, 110                 # KPI tiles
+FIND_Y, FIND_H = 212, 92               # findings text (Overview)
+MAIN_Y = 212                           # main band start when there is no findings row
 
 LATE = "#D9480F"
 INK, INK2, GREY, GREY_LIGHT = "#222222", "#555555", "#8C8C8C", "#D0D0D0"
@@ -113,8 +116,14 @@ def calcs(m: dict) -> list:
          f"// small routes pulled toward the 2015 average (empirical Bayes, as in the report);\n"
          f"// k = {k:.4f} and average = {p:.6f} come from outputs/metrics.json\n"
          f"(SUM([delayed]) + {k:.4f} * {p:.6f}) / (SUM([measured]) + {k:.4f})", "p0.0%"),
+        ("Calc_RouteRank", "Route rank", "integer", "measure", "quantitative",
+         "// a table calculation, so it ranks whatever is left after the lists and any map click\n"
+         "RANK_UNIQUE([Calc_RouteRate])", None),
     ]
     return out
+
+
+TABLE_CALCS = {"Calc_RouteRank"}   # fields Tableau computes after all filters
 
 
 def column_xml(name, caption, datatype, role, type_, formula=None, fmt=None, extra="") -> str:
@@ -128,9 +137,12 @@ def column_xml(name, caption, datatype, role, type_, formula=None, fmt=None, ext
     if formula is None and name == "weekday":
         aliases = "".join(f"<alias key={a(str(i))} value={a(v)} />" for i, v in config.WEEKDAYS.items())
         return f"<column {attrs}><aliases>{aliases}</aliases></column>"
+    if formula is None and name == "airline_name":   # the gap after June is explained in the chart subtitle
+        return f"<column {attrs}><aliases><alias key='&quot;US Airways (Jan-Jun)&quot;' value='US Airways' /></aliases></column>"
     if formula is None:
         return f"<column {attrs} />"
-    return f"<column {attrs}><calculation class='tableau' formula={a(formula)} /></column>"
+    inner = "<table-calc ordering-type='Columns' />" if name in TABLE_CALCS else ""
+    return f"<column {attrs}><calculation class='tableau' formula={a(formula)}>{inner}</calculation></column>"
 
 
 def main_columns(m) -> str:
@@ -187,6 +199,17 @@ MODEL_COLUMNS = "\n".join([
 ])
 
 
+FLIGHT_COLUMNS = "\n".join([
+    column_xml("flight_rank", "Risk rank", "integer", "measure", "quantitative"),
+    column_xml("flight", "Flight", "string", "dimension", "nominal"),
+    column_xml("departs", "Scheduled departure", "string", "dimension", "nominal"),
+    column_xml("flights", "Flights in Nov-Dec 2015", "integer", "measure", "quantitative"),
+    column_xml("mean_risk_pct", "Risk", "real", "measure", "quantitative", fmt='n#,##0"%"'),
+    column_xml("actual_delay_rate_pct", "Late", "real", "measure", "quantitative", fmt='n#,##0"%"'),
+    column_xml("band", "Risk band", "string", "dimension", "nominal"),
+])
+
+
 def model_style() -> str:
     mp = (f"<map to={a(LATE)}><bucket>{escape(chr(34) + f'[{DSM}].[sum:caught_pct:qk]' + chr(34))}</bucket></map>"
           f"<map to={a(GREY_LIGHT)}><bucket>{escape(chr(34) + f'[{DSM}].[sum:rule_airline_hour_caught_pct:qk]' + chr(34))}</bucket></map>")
@@ -214,7 +237,8 @@ def instance_xml(ci: str) -> str:
     deriv, col, kind = ci.split(":")
     derivation = {"none": "None", "sum": "Sum", "avg": "Avg", "usr": "User", "min": "Min", "max": "Max"}[deriv]
     type_ = {"nk": "nominal", "ok": "ordinal", "qk": "quantitative"}[kind]
-    return f"<column-instance column={a('[' + col + ']')} derivation={a(derivation)} name={a('[' + ci + ']')} pivot='key' type={a(type_)} />"
+    head = f"<column-instance column={a('[' + col + ']')} derivation={a(derivation)} name={a('[' + ci + ']')} pivot='key' type={a(type_)}"
+    return head + ("><table-calc ordering-type='Columns' /></column-instance>" if col in TABLE_CALCS else " />")
 
 
 def title_xml(title, subtitle=None) -> str:
@@ -236,25 +260,97 @@ def tooltip_xml(lines) -> str:
     return f"<customized-tooltip><formatted-text>{''.join(runs)}</formatted-text></customized-tooltip>"
 
 
+TEST_FILTERS: dict = {}   # field -> values; set only by build(filters=...) for the filter checks
+
+
 def shared_filters_xml() -> str:
     out = []
     for field, ci, group in FILTERS:
-        out.append(f"<filter class='categorical' column={a(inst(DS, ci))} context='true' filter-group={a(group)}>"
-                   f"<groupfilter function='level-members' level={a('[' + ci + ']')} user:ui-enumeration='all' "
-                   f"user:ui-marker='enumerate' /></filter>")
+        level = a("[" + ci + "]")
+        values = TEST_FILTERS.get(field)
+        if values is None:
+            gf = f"<groupfilter function='level-members' level={level} user:ui-enumeration='all' user:ui-marker='enumerate' />"
+        else:
+            ui = "user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'"
+            member = [a(f'"{v}"' if isinstance(v, str) else str(v)) for v in values]
+            if len(member) == 1:
+                gf = f"<groupfilter function='member' level={level} member={member[0]} {ui} />"
+            else:
+                gf = (f"<groupfilter function='union' {ui}>"
+                      + "".join(f"<groupfilter function='member' level={level} member={v} />" for v in member)
+                      + "</groupfilter>")
+        out.append(f"<filter class='categorical' column={a(inst(DS, ci))} context='true' filter-group={a(group)}>{gf}</filter>")
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------- click to filter
+CLICKS = [  # dashboard, sheet that is clicked, field it filters
+    ("Overview", "Delay map", "origin"),
+    ("Airlines and causes", "Airline by month", "airline_name"),
+    ("Airlines and causes", "Causes by airline", "airline_name"),
+]
+NOT_FILTERED = ["High-risk flights", "Model warning levels"]
+
+
+def action_name(i) -> str:
+    return f"[Action{i}_{i:032X}]"
+
+
+def click_column(i, field) -> str:
+    return f"[{DS}].[Action ({field}) {i}]"
+
+
+def click_groups_xml() -> str:
+    """One hidden group per click action, the form Tableau itself writes for filter actions."""
+    return "".join(f"<group caption={a(f'Action ({f}) {i}')} hidden='true' name={a(f'[Action ({f}) {i}]')} "
+                   f"name-style='unqualified' user:auto-column='sheet_link'><groupfilter function='crossjoin'>"
+                   f"<groupfilter function='level-members' level={a(f'[{f}]')} /></groupfilter></group>"
+                   for i, (_, _, f) in enumerate(CLICKS, 1))
+
+
+def click_filter_xml(i, field) -> str:
+    """Declared in advance as a context filter, so Top-N lists are ranked within the clicked mark."""
+    return (f"<filter class='categorical' column={a(click_column(i, field))} context='true'>"
+            f"<groupfilter function='level-members' level={a(f'[{field}]')} user:ui-action-filter={a(action_name(i))} "
+            f"user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>")
+
+
+def actions_xml() -> str:
+    """Filter actions: click a mark to filter the rest of the dashboard, click it again to clear."""
+    out = []
+    for i, (dash, sheet, field) in enumerate(CLICKS, 1):
+        name = f"Click {sheet}"
+        expr = (f"tsl:{quote(dash)}?{quote(f'[{DS}].[{field}]')}~s0=<[{field}]~na>")
+        out.append(f"""<action caption={a(name)} name={a(action_name(i))}>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard={a(dash)} type='sheet' worksheet={a(sheet)} />
+      <link caption={a(name)} delimiter=',' escape='\\' expression={a(expr)} include-null='true' multi-select='true' url-escape='true' />
+      <command command='tsc:tsl-filter'>
+        <param name='exclude' value={a(','.join([sheet] + NOT_FILTERED))} />
+        <param name='target' value={a(dash)} />
+      </command>
+    </action>""")
+    return "<actions>" + "\n".join(out) + "</actions>"
 
 
 def worksheet(name, title, subtitle, rows, cols, mark, encodings, instances, ds=DS, extra_filters="",
               sorts="", slices=None, mark_style="", table_style="", tooltip=None, label=None, pane_extra="",
-              shared=True, is_map=False, title_runs=None) -> str:
-    """One worksheet. rows/cols: shelf expressions; encodings: list of (kind, instance)."""
-    deps_cols = MAIN_COLUMNS if ds == DS else MODEL_COLUMNS
+              shared=True, is_map=False, title_runs=None, clicks=()) -> str:
+    """One worksheet. rows/cols: shelf expressions; encodings: list of (kind, instance);
+    clicks: sheets whose clicks filter this one."""
+    deps_cols = {DS: MAIN_COLUMNS, DSM: MODEL_COLUMNS, DSF: FLIGHT_COLUMNS}[ds]
     shared_ci = [ci for _, ci, _ in FILTERS] if shared else []
     all_inst = sorted(set(instances) | set(shared_ci) | {e[1] for e in encodings if not e[1].startswith("[")})
     inst_xml = "\n".join(instance_xml(ci) for ci in all_inst if not ci.startswith(":"))
     enc = "\n".join(f"<{k} column={a(inst(ds, ci) if not ci.startswith('[') else ci)} />" for k, ci in encodings)
-    slice_cols = (slices or []) + ([inst(DS, ci) for ci in shared_ci])
+    shown_rate = "usr:Calc_DelayRateShown:qk"
+    slices = list(slices or [])
+    if ("color", shown_rate) in encodings:   # leave out cells with under 100 flights; a blank would be drawn as "low delay"
+        extra_filters += f"<filter class='quantitative' column={a(inst(DS, shown_rate))} included-values='non-null' />"
+        slices.append(inst(DS, shown_rate))
+    click_fields = [(i, f) for i, (_, sheet, f) in enumerate(CLICKS, 1) if sheet in clicks]
+    extra_filters += "".join(click_filter_xml(i, f) for i, f in click_fields)
+    slice_cols = slices + [inst(DS, ci) for ci in shared_ci] + [click_column(i, f) for i, f in click_fields]
     slices_xml = "".join(f"<column>{escape(c)}</column>" for c in slice_cols)
     label_xml = ""
     if label:
@@ -274,7 +370,7 @@ def worksheet(name, title, subtitle, rows, cols, mark, encodings, instances, ds=
       {shared_filters_xml() if shared else ''}
       {extra_filters}
       {sorts}
-      <slices>{slices_xml}</slices>
+      {f'<slices>{slices_xml}</slices>' if slices_xml else ''}
       <aggregation value='true' />
     </view>
     <style>
@@ -282,10 +378,14 @@ def worksheet(name, title, subtitle, rows, cols, mark, encodings, instances, ds=
         <format attr='font-family' value={a(FONT)} />
         <format attr='font-size' value='10' />
         <format attr='color' value={a(INK2)} />
+        <format attr='display-field-labels' scope='rows' value='false' />
+        <format attr='display-field-labels' scope='cols' value='false' />
       </style-rule>
       <style-rule element='gridline'><format attr='line-visibility' value='off' /></style-rule>
       <style-rule element='zeroline'><format attr='line-visibility' value='off' /></style-rule>
       <style-rule element='table-div'><format attr='line-visibility' scope='rows' value='off' /><format attr='line-visibility' scope='cols' value='off' /></style-rule>
+      <style-rule element='header'><format attr='band-size' scope='rows' value='0' /><format attr='band-size' scope='cols' value='0' /></style-rule>
+      <style-rule element='pane'><format attr='band-size' scope='rows' value='0' /><format attr='band-size' scope='cols' value='0' /></style-rule>
       {table_style}
       <style-rule element='mark'>{''.join(re.findall(r"<encoding .*?</encoding>", mark_style))}</style-rule>
     </style>
@@ -322,6 +422,22 @@ def header_width(ci, px_width, ds=DS) -> str:
     return f"<style-rule element='header'><format attr='width' field={a(inst(ds, ci))} value={a(px_width)} /></style-rule>"
 
 
+AIRLINE_W = 166   # px, fits the longest name (Atlantic Southeast) at 9 pt on a 150% display
+
+
+def header_font(ci, size=9, ds=DS) -> str:
+    return f"<style-rule element='header'><format attr='font-size' field={a(inst(ds, ci))} value={a(size)} /></style-rule>"
+
+
+def map_extent(lat, lon) -> str:
+    """Open the map on the 48 contiguous states (web-mercator metres); readers can still zoom and pan."""
+    def axis(field, lo, hi, scope):
+        return (f"<encoding attr='space' class='0' field={a(field)} field-type='quantitative' max={a(hi)} min={a(lo)} "
+                f"projection='EPSG:3857' range-type='fixed' scope={a(scope)} type='space' />")
+    return ("<style-rule element='axis'>" + axis(lat, 2700000, 6450000, "rows")
+            + axis(lon, -14050000, -7350000, "cols") + "</style-rule>")
+
+
 def hide_axis(ds, field) -> str:
     return f"<style-rule element='axis'><format attr='display' class='0' field={a(field)} scope='cols' value='false' /></style-rule>"
 
@@ -336,7 +452,14 @@ def mark_format(**kw) -> str:
     return "".join(f"<format attr={a(k.replace('_', '-'))} value={a(v)} />" for k, v in kw.items())
 
 
-def kpi_sheet(name, title, tip, ci, size=22, extra_ci=None, extra_text="") -> str:
+KPI_SETS = ["Overview", "Airlines and causes", "When delays build"]
+
+
+def kpi_name(kpi, dash) -> str:
+    return f"KPI {kpi} - {dash}"
+
+
+def kpi_sheet(name, title, tip, ci, size=22, extra_ci=None, extra_text="", clicks=()) -> str:
     """KPI tile: caption and value sit in the sheet title (which wraps to the tile); the mark is hidden."""
     runs = (f"<run fontcolor={a(INK)} fontname={a(FONT_BOLD)} fontsize='11'>{escape(title)}</run><run>Æ&#10;</run>"
             f"<run fontcolor={a(LATE if 'Delay Rate' in title else INK)} fontname={a(FONT_BOLD)} fontsize={a(size)}>"
@@ -347,79 +470,109 @@ def kpi_sheet(name, title, tip, ci, size=22, extra_ci=None, extra_text="") -> st
                  f"&lt;{escape(inst(DS, extra_ci))}&gt;{escape(extra_text)}</run>")
         enc.append(("lod", extra_ci))
         used.append(extra_ci)
-    return worksheet(name, title, None, "", "", "Text", enc, used, title_runs=runs,
+    return worksheet(name, title, None, "", "", "Text", enc, used, title_runs=runs, clicks=clicks,
                      mark_style=mark_format(mark_labels_show="false", mark_transparency="0"),
                      tooltip=tooltip_xml([(tip, False), ("Updates with the filters", False)]))
 
 
 def build_worksheets(m) -> list:
+    average = f"Average of all 2015 flights: {m['analysis']['kpis']['delay_rate']:.1f}%"
     dr = "usr:Calc_DelayRate:qk"
     shown = "usr:Calc_DelayRateShown:qk"
-    sheets = [
-        kpi_sheet("KPI Delay Rate", "Delay Rate", "Flights 15+ min late / completed, non-diverted flights", dr),
-        kpi_sheet("KPI Cancellation Rate", "Cancellation Rate", "Cancelled / scheduled flights", "usr:Calc_CancelRate:qk"),
-        kpi_sheet("KPI Average Delay", "Avg minutes late", "Average Delay of Delayed Flights: minutes late / delayed flights",
-                  "usr:Calc_AvgDelay:qk"),
-        kpi_sheet("KPI Largest Cause", "Largest delay cause", "Share of all recorded delay minutes",
-                  "usr:Calc_LargestCause:nk", size=15, extra_ci="usr:Calc_LargestShare:qk",
-                  extra_text=" of delay minutes"),
-    ]
+    sheets = []
+    for dash in KPI_SETS:   # one set per dashboard, so a click on one never changes the tiles of another
+        ck = [sheet for d, sheet, _ in CLICKS if d == dash]
+        sheets += [
+            kpi_sheet(kpi_name("Delay Rate", dash), "Delay Rate", "Flights 15+ min late / completed, non-diverted flights",
+                      dr, clicks=ck),
+            kpi_sheet(kpi_name("Cancellation Rate", dash), "Cancellation Rate", "Cancelled / scheduled flights",
+                      "usr:Calc_CancelRate:qk", clicks=ck),
+            kpi_sheet(kpi_name("Average Delay", dash), "Avg minutes late",
+                      "Average Delay of Delayed Flights: minutes late / delayed flights", "usr:Calc_AvgDelay:qk", clicks=ck),
+            kpi_sheet(kpi_name("Largest Cause", dash), "Largest delay cause", "Share of all recorded delay minutes",
+                      "usr:Calc_LargestCause:nk", size=15, extra_ci="usr:Calc_LargestShare:qk",
+                      extra_text=" of delay minutes", clicks=ck),
+        ]
 
     # map: departing airports, size = flights, colour = delay rate
     sheets.append(worksheet(
-        "Delay map", "Departing airports: delay rate and size",
-        "Size = departures; colour = Delay Rate (100+ completed flights). Guam and Saipan not shown.",
+        "Delay map", "Delay Rate by airport",
+        "Darker = later, bigger = busier. Zoom out for Alaska and Hawaii; Guam, Saipan left out.",
         inst(DS, "avg:origin_lat:qk"), inst(DS, "avg:origin_lon:qk"), "Circle",
         [("color", shown), ("size", "sum:scheduled:qk"), ("lod", "none:origin:nk"), ("lod", "none:origin_city:nk"),
          ("tooltip", "sum:measured:qk")],
         ["avg:origin_lat:qk", "avg:origin_lon:qk", shown, "sum:scheduled:qk", "none:origin:nk", "none:origin_city:nk",
          "sum:measured:qk", "none:Calc_OnMap:nk"],
         mark_style=ramp_encoding(shown) + mark_format(mark_transparency="230", has_stroke="true", stroke_color="#FFFFFF"),
-        is_map=True,
+        is_map=True, table_style=map_extent(inst(DS, "avg:origin_lat:qk"), inst(DS, "avg:origin_lon:qk")),
         extra_filters=(f"<filter class='categorical' column={a(inst(DS, 'none:Calc_OnMap:nk'))}>"
                        f"<groupfilter function='member' level='[none:Calc_OnMap:nk]' member='true' "
                        f"user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>"),
         tooltip=tooltip_xml([(f"<[{DS}].[none:origin:nk]> <[{DS}].[none:origin_city:nk]>", True),
                              (f"Delay Rate: <[{DS}].[{shown}]>", False),
-                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False)])))
+                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False), (average, False)])))
 
-    # high-risk routes: top 15 by size-adjusted rate among routes with about one flight a day in the selection
-    route, rr = "none:Calc_Route:nk", "usr:Calc_RouteRate:qk"
+    # high-risk routes: top 10 by size-adjusted rate among routes with about one flight a day in the selection
+    route, rr, rank = "none:Calc_Route:nk", "usr:Calc_RouteRate:qk", "usr:Calc_RouteRank:qk"
     cond = ("SUM([scheduled]) >= 365 * MIN({FIXED : COUNTD([month])}) / 12 * MIN({FIXED : COUNTD([weekday])}) / 7")
     top = (f"<filter class='categorical' column={a(inst(DS, route))}>"
-           f"<groupfilter count='15' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>"
-           f"<groupfilter direction='DESC' expression={a('[Calc_RouteRate]')} function='order' user:ui-marker='order'>"
            f"<groupfilter expression={a(cond)} function='filter' user:ui-marker='filter'>"
            f"<groupfilter function='level-members' level={a('[' + route + ']')} user:ui-enumeration='all' user:ui-marker='enumerate' />"
-           f"</groupfilter></groupfilter></groupfilter></filter>")
-    sheets.append(worksheet(
-        "High-risk routes", "Highest-risk routes",
-        "Top 15 by Delay Rate, adjusted for route size; routes with about one flight a day in the selection",
+           f"</groupfilter></filter>"
+           f"<filter class='quantitative' column={a(inst(DS, rank))} included-values='in-range'><min>1</min><max>{TOP_N}</max></filter>")
+    sheets += [worksheet(
+        sheet_name, "Highest-risk routes",
+        f"Top {TOP_N} by Delay Rate, adjusted for route size; about a flight a day or more",
         inst(DS, route), inst(DS, rr), "Bar",
         [("text", rr), ("tooltip", "sum:measured:qk"), ("tooltip", dr)],
-        [route, rr, "sum:measured:qk", dr], extra_filters=top,
+        [route, rr, rank, "sum:measured:qk", dr], extra_filters=top, slices=[inst(DS, rank)], shared=follows, clicks=["Delay map"] if follows else (),
         sorts=f"<sort class='computed' column={a(inst(DS, route))} direction='DESC' using={a(inst(DS, rr))} />",
         mark_style=mark_format(mark_labels_show="true", mark_color=LATE),
         tooltip=tooltip_xml([(f"Route <[{DS}].[{route}]>", True),
                              (f"Delay Rate: <[{DS}].[{dr}]> (adjusted for size: <[{DS}].[{rr}]>)", False),
-                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False)]),
+                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False), (average, False)]),
         table_style="<style-rule element='axis'><format attr='display' class='0' field="
-                    + a(inst(DS, rr)) + " scope='cols' value='false' /></style-rule>"))
+                    + a(inst(DS, rr)) + " scope='cols' value='false' /></style-rule>")
+        for sheet_name, follows in [("High-risk routes", True), ("Routes to act on", False)]]   # the Story copy never filters
+
+    # high-risk flights: the tool's top recurring Nov-Dec flights (separate source, never filtered)
+    fl, risk, act = "none:flight:nk", "sum:mean_risk_pct:qk", "sum:actual_delay_rate_pct:qk"
+    f_top = (f"<filter class='categorical' column={a(inst(DSF, fl))}>"
+             f"<groupfilter count='{TOP_N}' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>"
+             f"<groupfilter direction='DESC' expression='SUM([mean_risk_pct])' function='order' user:ui-marker='order'>"
+             f"<groupfilter function='level-members' level='[{fl}]' user:ui-enumeration='all' user:ui-marker='enumerate' />"
+             f"</groupfilter></groupfilter></filter>")
+    f_ci = [risk, act]
+    f_members = "".join(f"<groupfilter function='member' level='[:Measure Names]' member={a(chr(34) + inst(DSF, ci) + chr(34))} />"
+                        for ci in f_ci)
+    f_names = (f"<filter class='categorical' column={a(f'[{DSF}].[:Measure Names]')}>"
+               f"<groupfilter function='union' user:op='manual'>{f_members}</groupfilter></filter>")
+    sheets.append(worksheet(
+        "High-risk flights", "Highest-risk flights",
+        "Risk = tool's forecast, Late = what happened. Nov-Dec 2015, not filtered",
+        inst(DSF, fl), f"[{DSF}].[:Measure Names]", "Text",
+        [("text", f"[{DSF}].[Multiple Values]"), ("lod", "none:departs:nk")],
+        [fl, risk, act, "none:departs:nk"], ds=DSF, extra_filters=f_names + f_top, shared=False,
+        slices=[f"[{DSF}].[:Measure Names]"],
+        sorts=f"<sort class='computed' column={a(inst(DSF, fl))} direction='DESC' using={a(inst(DSF, risk))} />",
+        mark_style=mark_format(mark_labels_show="true"),
+        table_style=header_width(fl, 186, DSF) + header_font(fl, ds=DSF),
+        tooltip=tooltip_xml([(f"<[{DSF}].[{fl}]>, departs <[{DSF}].[none:departs:nk]>", True),
+                             (f"<[{DSF}].[:Measure Names]>: <[{DSF}].[Multiple Values]>", False)])))
 
     # airline x month heatmap
     sheets.append(worksheet(
         "Airline by month", "Delay Rate by airline and month",
-        "Darker = more late flights; hover for exact rates. Sorted by Delay Rate.",
-        inst(DS, "none:airline_name:nk"), inst(DS, "none:month:ok"), "Square",
-        [("color", shown), ("tooltip", "sum:measured:qk")],
-        ["none:airline_name:nk", "none:month:ok", shown, dr, "sum:measured:qk", "usr:Calc_DelayRateLabel:qk"],
-        table_style=header_width("none:airline_name:nk", 128)
-                    + f"<style-rule element='header'><format attr='font-size' field={a(inst(DS, 'none:month:ok'))} value='9' /></style-rule>",
+        "Darker = more late flights. US Airways reported only January to June.",
+        inst(DS, "none:airline_name:nk"), inst(DS, "none:month:ok"), "Square", clicks=["Causes by airline"],
+        encodings=[("color", shown), ("tooltip", "sum:measured:qk")],
+        instances=["none:airline_name:nk", "none:month:ok", shown, dr, "sum:measured:qk", "usr:Calc_DelayRateLabel:qk"],
+        table_style=header_width("none:airline_name:nk", AIRLINE_W) + header_font("none:airline_name:nk") + header_font("none:month:ok", 8),
         sorts=f"<sort class='computed' column={a(inst(DS, 'none:airline_name:nk'))} direction='DESC' using={a(inst(DS, dr))} />",
         mark_style=ramp_encoding(shown) + mark_format(mark_labels_show="false"),
         tooltip=tooltip_xml([(f"<[{DS}].[none:airline_name:nk]>, <[{DS}].[none:month:ok]>", True),
                              (f"Delay Rate: <[{DS}].[{shown}]>", False),
-                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False)])))
+                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False), (average, False)])))
 
     # cause share by airline (Measure Names)
     share_ci = [f"usr:Calc_Share_{f}:qk" for f, _, _ in CAUSES]
@@ -433,28 +586,29 @@ def build_worksheets(m) -> list:
     sheets.append(worksheet(
         "Causes by airline", "Why flights were late",
         "Each bar = 100% of the airline's recorded delay minutes",
-        inst(DS, "none:airline_name:nk"), f"[{DS}].[Multiple Values]", "Bar",
-        [("color", f"[{DS}].[:Measure Names]")], ["none:airline_name:nk", dr, *share_ci],
+        inst(DS, "none:airline_name:nk"), f"[{DS}].[Multiple Values]", "Bar", clicks=["Airline by month"],
+        encodings=[("color", f"[{DS}].[:Measure Names]")], instances=["none:airline_name:nk", dr, *share_ci],
         extra_filters=mn_filter,
         sorts=mn_sort + f"<sort class='computed' column={a(inst(DS, 'none:airline_name:nk'))} direction='DESC' using={a(inst(DS, dr))} />",
         slices=[f"[{DS}].[:Measure Names]"],
         mark_style=palette(DS, [(ci, col) for ci, (_, _, col) in zip(share_ci, CAUSES)]),
-        table_style=hide_axis(DS, f"[{DS}].[Multiple Values]") + header_width("none:airline_name:nk", 128),
+        table_style=hide_axis(DS, f"[{DS}].[Multiple Values]") + header_width("none:airline_name:nk", AIRLINE_W)
+                    + header_font("none:airline_name:nk"),
         tooltip=tooltip_xml([(f"<[{DS}].[none:airline_name:nk]>", True),
                              (f"<[{DS}].[:Measure Names]>: <[{DS}].[Multiple Values]> of delay minutes", False)])))
 
     # weekday x hour heatmap
     sheets.append(worksheet(
-        "Weekday by hour", "Delays build through the day, every day of the week",
-        "Delay Rate by scheduled departure hour (local time) and weekday",
+        "Weekday by hour", "Delay Rate by hour and weekday",
+        "Scheduled departure hour, local time. Darker = more late flights. Under 100 flights: left out",
         inst(DS, "none:weekday:ok"), inst(DS, "none:dep_hour:ok"), "Square",
         [("color", shown), ("tooltip", "sum:measured:qk")],
         ["none:weekday:ok", "none:dep_hour:ok", shown, "sum:measured:qk"],
-        table_style=header_width("none:weekday:ok", 100),
+        table_style=header_width("none:weekday:ok", 118),
         mark_style=ramp_encoding(shown),
         tooltip=tooltip_xml([(f"<[{DS}].[none:weekday:ok]>, <[{DS}].[none:dep_hour:ok]>:00", True),
                              (f"Delay Rate: <[{DS}].[{shown}]>", False),
-                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False)])))
+                             (f"Completed flights: <[{DS}].[sum:measured:qk]>", False), (average, False)])))
 
     # knock-on: two bars, follow the filters
     k_ci = ["usr:Calc_KnockLate:qk", "usr:Calc_KnockOnTime:qk"]
@@ -571,16 +725,22 @@ def filter_zone(sheet, ci, x, y, w, h) -> str:
             f"values='database' {px(x, y, w, h)}>{zone_style(margin=2)}</zone>")
 
 
-def side_panel(sheet, note) -> str:
-    """Right column: filters and a short how-to-use note."""
+def side_panel(sheet, click=None, blank="Groups under 100 completed flights are left out.") -> str:
+    """Right column: filters, how to click to filter, and how to reset."""
     x = W - MARGIN - SIDE
     y = KPI_Y
-    out = [text_zone(run("Filters", 10, True, INK), x, y, SIDE, 24)]
-    y += 28
+    out = [text_zone(run("Filters", 10, True, INK), x, y, SIDE, 32)]
+    y += 34
     for _, ci, _ in FILTERS:
         out.append(filter_zone(sheet, ci, x, y, SIDE, 58))
-        y += 62
-    out.append(text_zone(run("How to use", 10, True, INK, newline=True) + run(note, 10), x, y, SIDE, H - MARGIN - y))
+        y += 60
+    note = ((run("Click to filter", 10, True, INK, newline=True) + run(click, 10, newline=True) if click else "")
+            + ("" if click else run("Not filtered", 10, True, INK, newline=True)
+               + run("Tool vs simple rule: a fixed test result.", 10, newline=True))
+            + run("Reset", 10, True, LATE, newline=True)
+            + run(("Click the same mark again, and s" if click else "S") + "et each list to (All).", 10, newline=True)
+            + run(blank, 9))
+    out.append(text_zone(note, x, y + 4, SIDE, H - MARGIN - y - 4, background="#FFF4EC"))
     return "\n".join(out)
 
 
@@ -589,15 +749,12 @@ def header(title, subtitle) -> str:
                      W - 2 * MARGIN, HEAD_H, margin=0)
 
 
-def kpi_row() -> str:
+def kpi_row(dash) -> str:
     width = (W - 2 * MARGIN - SIDE - GAP - 3 * GAP) / 4
-    names = ["KPI Delay Rate", "KPI Cancellation Rate", "KPI Average Delay", "KPI Largest Cause"]
+    names = [kpi_name(x, dash) for x in ("Delay Rate", "Cancellation Rate", "Average Delay", "Largest Cause")]
     return "\n".join(sheet_zone(n, MARGIN + i * (width + GAP), KPI_Y, width, KPI_H, title=True,
                                 background="#FAFAFA", border=True) for i, n in enumerate(names))
 
-
-HOW_TO = ("Pick values in any filter; every chart and number updates. Clear a filter with (All). "
-          "Hover a mark for exact figures. Groups with fewer than 100 completed flights are hidden.")
 
 
 def dashboards(m) -> list:
@@ -611,37 +768,40 @@ def dashboards(m) -> list:
                 + run(f"Riskiest busy route: {routes['worst_route']}, late on {routes['worst_route_rate']:.0f}% of "
                       f"{routes['worst_route_flights']:,} flights ({routes['worst_route_rate_shrunk']:.1f}% adjusted, "
                       f"as in the chart).", 10))
+    low_y = FIND_Y + FIND_H + GAP
+    low_h = H - MARGIN - low_y
     d1 = "\n".join([
         header("About 1 in 5 completed flights arrived 15+ minutes late in 2015",
-               "Delay Rate = flights 15+ min late / completed, non-diverted flights. Full year 2015, US domestic."),
-        kpi_row(),
+               "Delay Rate = flights 15+ min late / completed, non-diverted flights. Tiles, map and routes follow the filters."),
+        kpi_row("Overview"),
         text_zone(findings, MARGIN, FIND_Y, main_w, FIND_H, background="#FFF4EC"),
-        sheet_zone("Delay map", MARGIN, FIND_Y + FIND_H + GAP, 560, H - MARGIN - (FIND_Y + FIND_H + GAP)),
-        sheet_zone("High-risk routes", MARGIN + 560 + GAP, FIND_Y + FIND_H + GAP, main_w - 560 - GAP,
-                   H - MARGIN - (FIND_Y + FIND_H + GAP)),
-        side_panel("Delay map", HOW_TO),
+        sheet_zone("Delay map", MARGIN, low_y, 340, low_h),
+        sheet_zone("High-risk routes", MARGIN + 340 + GAP, low_y, 276, low_h),
+        sheet_zone("High-risk flights", MARGIN + 340 + 276 + 2 * GAP, low_y, main_w - 340 - 276 - 2 * GAP, low_h),
+        side_panel("Delay map", "Click an airport on the map.",
+                   "Left out: airports under 100 flights, routes under about one a day."),
     ])
     d2 = "\n".join([
-        header("Late aircraft is the largest delay cause; airlines differ widely",
-               "Delay Rate by airline and month, and why flights were late (share of recorded delay minutes)."),
-        kpi_row(),
+        header("2015: late aircraft is the largest delay cause; airlines differ widely",
+               "The headline is for the full year; the tiles and charts follow the filters."),
+        kpi_row("Airlines and causes"),
         sheet_zone("Airline by month", MARGIN, MAIN_Y, 600, H - MARGIN - MAIN_Y - 56),
         legend_zone("Airline by month", inst(DS, "usr:Calc_DelayRateShown:qk"), MARGIN, H - MARGIN - 52, 600, 52,
                     layout="horz"),
         sheet_zone("Causes by airline", MARGIN + 600 + GAP, MAIN_Y, main_w - 600 - GAP, H - MARGIN - MAIN_Y - 100),
         text_zone(cause_key(), MARGIN + 600 + GAP, H - MARGIN - 96, main_w - 600 - GAP, 96),
-        side_panel("Airline by month", HOW_TO),
+        side_panel("Airline by month", "Click an airline in either chart."),
     ])
     half = (main_w - GAP) / 2
     d3 = "\n".join([
-        header("Delays build through the day and spread from plane to plane",
-               f"After a late previous leg (same aircraft, same day) {ko['p_dep_late_given_prev_late']:.0f}% of departures "
-               f"left late, vs {ko['p_dep_late_given_prev_on_time']:.0f}% after an on-time one."),
-        kpi_row(),
+        header("2015: delays build through the day and spread from plane to plane",
+               f"Full year: {ko['p_dep_late_given_prev_late']:.0f}% left late if the "
+               f"aircraft's previous flight did, vs {ko['p_dep_late_given_prev_on_time']:.0f}% if not. Charts follow the filters."),
+        kpi_row("When delays build"),
         sheet_zone("Weekday by hour", MARGIN, MAIN_Y, main_w, 262),
         sheet_zone("Knock-on", MARGIN, MAIN_Y + 262 + GAP, half, H - MARGIN - (MAIN_Y + 262 + GAP)),
         sheet_zone("Model warning levels", MARGIN + half + GAP, MAIN_Y + 262 + GAP, half, H - MARGIN - (MAIN_Y + 262 + GAP)),
-        side_panel("Weekday by hour", HOW_TO),
+        side_panel("Weekday by hour"),
     ])
     mm = m["model"]
     note_w = 330
@@ -671,8 +831,8 @@ def dashboards(m) -> list:
                       "and give travellers on them longer connections.", 11))
     d5 = "\n".join([
         header("Protect turn times on the routes that are late most often",
-               "Top 15 routes by Delay Rate, adjusted for route size; routes with about one flight a day."),
-        sheet_zone("High-risk routes", MARGIN, KPI_Y, chart_w, H - MARGIN - KPI_Y),
+               f"Top {TOP_N} routes by Delay Rate, adjusted for route size; routes with about one flight a day."),
+        sheet_zone("Routes to act on", MARGIN, KPI_Y, chart_w, H - MARGIN - KPI_Y),
         text_zone(act_note, MARGIN + chart_w + GAP, KPI_Y, note_w, H - MARGIN - KPI_Y, background="#FFF4EC"),
     ])
     return [("Overview", d1), ("Airlines and causes", d2), ("When delays build", d3),
@@ -749,9 +909,14 @@ MAIN_COLUMNS = ""
 
 
 def build(debug_sheet: str | None = None, out: Path | None = None, start_tab: str | None = None,
-          story_point: int = 1) -> Path:
-    """debug_sheet: write a workbook with only that worksheet, opened on it (for testing)."""
+          story_point: int = 1, filters: dict | None = None) -> Path:
+    """Write the workbook. The options are for checking only: open on a tab or story point,
+    preset filters ({"airline_name": ["Delta"], "month": [10]}), or keep a single worksheet."""
     global MAIN_COLUMNS
+    if filters and not out:
+        raise ValueError("preset filters are for test copies: give `out`")
+    TEST_FILTERS.clear()
+    TEST_FILTERS.update(filters or {})
     m = metrics.load()
     MAIN_COLUMNS = main_columns(m)
     sheets = build_worksheets(m)
@@ -768,10 +933,12 @@ def build(debug_sheet: str | None = None, out: Path | None = None, start_tab: st
     <preference name='ui.shelf.height' value='26' />
   </preferences>
   <datasources>
-    {datasource(DS, 'Flights 2015 (summary)', 'flights_summary.hyper', 'flights_summary', MAIN_COLUMNS, main_style())}
+    {datasource(DS, 'Flights 2015 (summary)', 'flights_summary.hyper', 'flights_summary', MAIN_COLUMNS + click_groups_xml(), main_style())}
     {datasource(DSM, 'Delay-risk tool results', 'lookups.hyper', 'model_results', MODEL_COLUMNS, model_style())}
+    {datasource(DSF, 'Highest-risk flights, Nov-Dec 2015', 'lookups.hyper', 'high_risk_flights', FLIGHT_COLUMNS)}
   </datasources>
   <mapsources><mapsource name='Tableau' /></mapsources>
+  {actions_xml() if not debug_sheet else ''}
   <worksheets>
     {''.join(sheets)}
   </worksheets>

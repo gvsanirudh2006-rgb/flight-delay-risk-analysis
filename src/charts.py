@@ -96,7 +96,7 @@ def airline_month_heatmap(a):
     order = pd.read_csv(T / "airline_kpis.csv").sort_values("delay_rate", ascending=False)
     grid = am.pivot(index="airline", columns="month", values="delay_rate").reindex(order.airline)
     labels = short_airline(order.airline_name, order.months_active)
-    fig, ax = plt.subplots(figsize=(WIDTH, 6.0))
+    fig, ax = plt.subplots(figsize=(WIDTH, 5.1))
     im = ax.imshow(grid.values, cmap=RATE_CMAP, aspect="auto", vmin=0, vmax=np.nanmax(grid.values))
     for i in range(grid.shape[0]):
         for j in range(grid.shape[1]):
@@ -119,7 +119,7 @@ def weekday_hour_heatmap(a):
     wh = pd.read_csv(T / "weekday_by_hour.csv")
     wh.loc[wh.measured < config.MIN_GROUP_FLIGHTS, "delay_rate"] = np.nan    # too few flights
     grid = wh.pivot(index="weekday", columns="hour", values="delay_rate").reindex(index=range(1, 8), columns=range(24))
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.4))
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.6))
     ax.imshow(grid.values, cmap=RATE_CMAP, aspect="auto", vmin=0, vmax=np.nanmax(grid.values))
     ax.set_yticks(range(7), [config.WEEKDAYS[d][:3] for d in range(1, 8)])
     ax.set_xticks(range(0, 24, 3), [f"{h:02d}" for h in range(0, 24, 3)])
@@ -168,7 +168,7 @@ def airline_adjusted(a):
     d = pd.read_csv(T / "airline_adjusted_ranks.csv").sort_values("adjusted_rate")
     months = pd.read_csv(T / "airline_kpis.csv").set_index("airline").months_active
     names = short_airline(d.airline_name, d.airline.map(months))
-    fig, ax = plt.subplots(figsize=(WIDTH, 5.0))
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.6))
     y = np.arange(len(d))
     for yi, r, j in zip(y, d.raw_rate, d.adjusted_rate):
         ax.plot([r, j], [yi, yi], color=GREY_LIGHT, lw=2, zorder=1)
@@ -193,14 +193,14 @@ def cause_share(a):
             "Weather": "share_weather", "Security": "share_security"}
     d = d.sort_values("share_late_aircraft")
     names = short_airline(d.airline_name, d.months_active)
-    fig, ax = plt.subplots(figsize=(WIDTH, 5.0))
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.5))
     left = np.zeros(len(d))
     for label, col in cols.items():
         ax.barh(names, d[col], left=left, color=CAUSE_COLOURS[label], label=label, edgecolor="white", lw=1)
         left += d[col].values
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of delay minutes with a recorded cause (%)")
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.4, -0.13), frameon=False, handlelength=1, columnspacing=1.0)
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.4, -0.18), frameon=False, handlelength=1, columnspacing=1.0)
     k = a["kpis"]
     _title(fig, f"Late aircraft is the largest delay cause: {_pct(k['cause_share']['Late aircraft'])} of minutes overall",
            "Delay Cause Share by airline (weather is undercounted: see BTS note in text)")
@@ -210,7 +210,7 @@ def cause_share(a):
 def cancellations_by_month(a):
     c = pd.read_csv(T / "cancellation_reasons_by_month.csv")
     grid = c.pivot(index="month", columns="reason", values="cancelled").fillna(0).reindex(range(1, 13))
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.4))
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.9))
     bottom = np.zeros(12)
     for reason in ["Weather", "Airline", "Air system", "Security"]:
         if reason in grid:
@@ -278,7 +278,7 @@ def turn_time(a):
 def recovery_by_distance(a):
     d = pd.read_csv(T / "distance_effect.csv")
     labels = ["<250", "250-499", "500-749", "750-999", "1000-1499", "1500-1999", "2000+"]
-    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 3.4))
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 3.0))
     axes[0].bar(range(len(d)), d.mean_minutes_recovered, color=GREY, width=0.7)
     axes[0].set_title("Minutes made up in the air", fontsize=12, color=INK_2, loc="left")
     axes[1].plot(range(len(d)), d.delay_rate, color=GREY, marker="s", lw=1.5, ms=6, label="Raw")

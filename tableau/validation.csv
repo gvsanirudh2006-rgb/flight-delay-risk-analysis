@@ -1,17 +1,50 @@
-check,view,shown_in_tableau,expected,match,checked_on
-delay_rate,"All dashboards, KPI tile (no filter)",18.6%,18.6%,yes,2026-12-18
-cancel_rate,"All dashboards, KPI tile (no filter)",1.54%,1.54%,yes,2026-12-18
-avg_delay,"All dashboards, KPI tile (no filter)",59 min,59 min,yes,2026-12-18
-largest_cause,"All dashboards, KPI tile (no filter)",Late aircraft,Late aircraft,yes,2026-12-18
-largest_cause_share,"All dashboards, KPI tile (no filter)",40%,40%,yes,2026-12-18
-top_route,"Overview, Highest-risk routes, first bar",ORD-ASE,ORD-ASE,yes,2026-12-18
-top_route_rate,"Overview, Highest-risk routes, first bar",38.3%,38.3%,yes,2026-12-18
-knock_late,"When delays build, knock-on chart",66%,66%,yes,2026-12-18
-knock_ontime,"When delays build, knock-on chart",12%,12%,yes,2026-12-18
-hawaiian_delay_rate,"KPI tile, Airline filter = Hawaiian",11.3%,11.3%,yes,2026-12-18
-hawaiian_cancel_rate,"KPI tile, Airline filter = Hawaiian",0.22%,0.22%,yes,2026-12-18
-hawaiian_avg_delay,"KPI tile, Airline filter = Hawaiian",40 min,40 min,yes,2026-12-18
-hawaiian_largest_cause_share,"KPI tile, Airline filter = Hawaiian","Airline, 58%","Airline, 58%",yes,2026-12-18
-tool_caught,Story point 4 note,36,36,yes,2026-12-18
-rule_caught,Story point 4 note,33,33,yes,2026-12-18
-false_alarms,Story point 4 note,73,73,yes,2026-12-18
+check,filters,view,shown_in_tableau,expected,match,checked_on
+delay_rate,none,"All dashboards, KPI tile (no filter)",18.6%,18.6%,yes,2026-12-18
+cancel_rate,none,"All dashboards, KPI tile (no filter)",1.54%,1.54%,yes,2026-12-18
+avg_delay,none,"All dashboards, KPI tile (no filter)",59 min,59 min,yes,2026-12-18
+largest_cause,none,"All dashboards, KPI tile (no filter)",Late aircraft,Late aircraft,yes,2026-12-18
+largest_cause_share,none,"All dashboards, KPI tile (no filter)",40%,40%,yes,2026-12-18
+top_route,none,"Overview, Highest-risk routes, first bar",ORD-ASE,ORD-ASE,yes,2026-12-18
+top_route_rate,none,"Overview, Highest-risk routes, first bar",38.3%,38.3%,yes,2026-12-18
+knock_late,none,"When delays build, knock-on chart",66%,66%,yes,2026-12-18
+knock_ontime,none,"When delays build, knock-on chart",12%,12%,yes,2026-12-18
+hawaiian_delay_rate,Airline = Hawaiian,"KPI tile, Airline filter = Hawaiian",11.3%,11.3%,yes,2026-12-18
+hawaiian_cancel_rate,Airline = Hawaiian,"KPI tile, Airline filter = Hawaiian",0.22%,0.22%,yes,2026-12-18
+hawaiian_avg_delay,Airline = Hawaiian,"KPI tile, Airline filter = Hawaiian",40 min,40 min,yes,2026-12-18
+hawaiian_largest_cause_share,Airline = Hawaiian,"KPI tile, Airline filter = Hawaiian","Airline, 58%","Airline, 58%",yes,2026-12-18
+tool_caught,none,Story point 4 note,36,36,yes,2026-12-18
+rule_caught,none,Story point 4 note,33,33,yes,2026-12-18
+false_alarms,none,Story point 4 note,73,73,yes,2026-12-18
+october: delay_rate,Month = October,"Overview, Delay Rate tile",12.4%,12.4%,yes,2026-12-18
+october: cancel_rate,Month = October,"Overview, Cancellation Rate tile",0.50%,0.50%,yes,2026-12-18
+october: avg_delay,Month = October,"Overview, Avg minutes late tile",55 min,55 min,yes,2026-12-18
+october: cause,Month = October,"Overview, Largest delay cause tile","Airline, 36%","Airline, 36%",yes,2026-12-18
+october: top_route,Month = October,"Overview, Highest-risk routes, first bar","ORD-BOI, 31.1%","ORD-BOI, 31.1%",yes,2026-12-18
+us_airways: delay_rate,Airline = US Airways,"Airlines and causes, Delay Rate tile",18.8%,18.8%,yes,2026-12-18
+us_airways: cancel_rate,Airline = US Airways,"Airlines and causes, Cancellation Rate tile",2.05%,2.05%,yes,2026-12-18
+us_airways: avg_delay,Airline = US Airways,"Airlines and causes, Avg minutes late tile",50 min,50 min,yes,2026-12-18
+us_airways: cause,Airline = US Airways,"Airlines and causes, Largest delay cause tile","Airline, 35%","Airline, 35%",yes,2026-12-18
+small_airport: delay_rate,"Origin airport = DVL (Devils Lake, 574 flights)","Overview, Delay Rate tile",11.9%,11.9%,yes,2026-12-18
+small_airport: cancel_rate,"Origin airport = DVL (Devils Lake, 574 flights)","Overview, Cancellation Rate tile",8.01%,8.01%,yes,2026-12-18
+small_airport: avg_delay,"Origin airport = DVL (Devils Lake, 574 flights)","Overview, Avg minutes late tile",70 min,70 min,yes,2026-12-18
+small_airport: cause,"Origin airport = DVL (Devils Lake, 574 flights)","Overview, Largest delay cause tile","Late aircraft, 46%","Late aircraft, 46%",yes,2026-12-18
+small_airport: top_route,"Origin airport = DVL (Devils Lake, 574 flights)","Overview, Highest-risk routes, first bar",blank,blank,yes,2026-12-18
+three_filters: delay_rate,Airline = Delta; Origin airport = ATL; Month = October,"When delays build, Delay Rate tile",6.2%,6.2%,yes,2026-12-18
+three_filters: cancel_rate,Airline = Delta; Origin airport = ATL; Month = October,"When delays build, Cancellation Rate tile",0.01%,0.01%,yes,2026-12-18
+three_filters: avg_delay,Airline = Delta; Origin airport = ATL; Month = October,"When delays build, Avg minutes late tile",45 min,45 min,yes,2026-12-18
+three_filters: cause,Airline = Delta; Origin airport = ATL; Month = October,"When delays build, Largest delay cause tile","Airline, 60%","Airline, 60%",yes,2026-12-18
+three_filters: knock_late,Airline = Delta; Origin airport = ATL; Month = October,"When delays build, Knock-on chart, after a late leg",28%,28%,yes,2026-12-18
+weekday_time: delay_rate,Weekday = Thursday; Time of day = Evening (17-20),"Airlines and causes, Delay Rate tile",28.8%,28.8%,yes,2026-12-18
+weekday_time: cancel_rate,Weekday = Thursday; Time of day = Evening (17-20),"Airlines and causes, Cancellation Rate tile",1.60%,1.60%,yes,2026-12-18
+weekday_time: avg_delay,Weekday = Thursday; Time of day = Evening (17-20),"Airlines and causes, Avg minutes late tile",59 min,59 min,yes,2026-12-18
+weekday_time: cause,Weekday = Thursday; Time of day = Evening (17-20),"Airlines and causes, Largest delay cause tile","Late aircraft, 49%","Late aircraft, 49%",yes,2026-12-18
+destination: delay_rate,Destination airport = HNL (Honolulu),"Overview, Delay Rate tile",16.1%,16.1%,yes,2026-12-18
+destination: cancel_rate,Destination airport = HNL (Honolulu),"Overview, Cancellation Rate tile",0.38%,0.38%,yes,2026-12-18
+destination: avg_delay,Destination airport = HNL (Honolulu),"Overview, Avg minutes late tile",50 min,50 min,yes,2026-12-18
+destination: cause,Destination airport = HNL (Honolulu),"Overview, Largest delay cause tile","Airline, 53%","Airline, 53%",yes,2026-12-18
+destination: top_route,Destination airport = HNL (Honolulu),"Overview, Highest-risk routes, first bar","DFW-HNL, 38.2%","DFW-HNL, 38.2%",yes,2026-12-18
+october_airport: delay_rate,Origin airport = ORD; Month = October,"Overview, Delay Rate tile",13.2%,13.2%,yes,2026-12-18
+october_airport: cancel_rate,Origin airport = ORD; Month = October,"Overview, Cancellation Rate tile",0.18%,0.18%,yes,2026-12-18
+october_airport: avg_delay,Origin airport = ORD; Month = October,"Overview, Avg minutes late tile",47 min,47 min,yes,2026-12-18
+october_airport: cause,Origin airport = ORD; Month = October,"Overview, Largest delay cause tile","Airline, 38%","Airline, 38%",yes,2026-12-18
+october_airport: top_route,Origin airport = ORD; Month = October,"Overview, Highest-risk routes, first bar","ORD-BOI, 31.1%","ORD-BOI, 31.1%",yes,2026-12-18

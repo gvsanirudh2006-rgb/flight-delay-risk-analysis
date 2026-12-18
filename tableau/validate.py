@@ -1,7 +1,8 @@
 """Write tableau/validation.csv: dashboard numbers vs the same numbers computed independently.
 
-The "expected" column is computed here, with DuckDB, from the extract that Tableau reads
-(tableau/data/flights_summary.csv) or from outputs/metrics.json. The "shown_in_tableau" column
+The "expected" column is computed here with DuckDB: unfiltered values from the extract that Tableau
+reads (tableau/data/flights_summary.csv) or outputs/metrics.json, and the filtered values straight from
+the cleaned flight records (data/processed/flights), so a mistake in the extract would show up. The "shown_in_tableau" column
 holds what Tableau Public desktop displayed, read from screenshots of the built workbook
 (see SHOWN below); it is typed in by hand, so the date of that check is recorded.
 
@@ -12,7 +13,8 @@ from pathlib import Path
 
 import duckdb
 
-from src import metrics
+from src import config, metrics
+from tableau.filter_checks import CHECKS
 
 HERE = Path(__file__).resolve().parent
 CSV = HERE / "data" / "flights_summary.csv"
@@ -41,6 +43,70 @@ SHOWN = {
 
 CAUSES = {"late_aircraft_minutes": "Late aircraft", "airline_minutes": "Airline",
           "air_system_minutes": "Air system", "weather_minutes": "Weather", "security_minutes": "Security"}
+
+
+# Filtered checks: id -> what the dashboard showed (filters for each id are in filter_checks.py).
+FILTERED_SHOWN = {
+    "october": {"delay_rate": "12.4%", "cancel_rate": "0.50%", "avg_delay": "55 min", "cause": "Airline, 36%",
+                "top_route": "ORD-BOI, 31.1%"},
+    "us_airways": {"delay_rate": "18.8%", "cancel_rate": "2.05%", "avg_delay": "50 min", "cause": "Airline, 35%"},
+    "small_airport": {"delay_rate": "11.9%", "cancel_rate": "8.01%", "avg_delay": "70 min", "cause": "Late aircraft, 46%",
+                      "top_route": "blank"},
+    "three_filters": {"delay_rate": "6.2%", "cancel_rate": "0.01%", "avg_delay": "45 min", "cause": "Airline, 60%",
+                      "knock_late": "28%"},
+    "weekday_time": {"delay_rate": "28.8%", "cancel_rate": "1.60%", "avg_delay": "59 min", "cause": "Late aircraft, 49%"},
+    "destination": {"delay_rate": "16.1%", "cancel_rate": "0.38%", "avg_delay": "50 min", "cause": "Airline, 53%",
+                    "top_route": "DFW-HNL, 38.2%"},
+    "october_airport": {"delay_rate": "13.2%", "cancel_rate": "0.18%", "avg_delay": "47 min", "cause": "Airline, 38%",
+                        "top_route": "ORD-BOI, 31.1%"},
+}
+
+LABELS = {"delay_rate": "Delay Rate tile", "cancel_rate": "Cancellation Rate tile", "avg_delay": "Avg minutes late tile",
+          "cause": "Largest delay cause tile", "top_route": "Highest-risk routes, first bar",
+          "knock_late": "Knock-on chart, after a late leg"}
+
+
+def filtered_expected(filters: dict) -> dict:
+    """The same numbers from the cleaned flight records, one row per flight (no Tableau extract involved)."""
+    con = duckdb.connect()
+    names = dict(con.execute("select short_name, code from read_csv_auto(?)",
+                             [(HERE / "data" / "airlines.csv").as_posix()]).fetchall())
+    blocks = {label: (lo, hi) for lo, hi, label in config.TIME_BLOCKS}
+    where = []
+    for field, values in filters.items():
+        if field == "time_block":
+            where.append("(" + " or ".join("f.SCHED_DEP_HOUR >= {} and f.SCHED_DEP_HOUR < {}".format(*blocks[v]) for v in values) + ")")
+            continue
+        col = {"airline_name": "AIRLINE", "origin": "ORIGIN_AIRPORT", "destination": "DESTINATION_AIRPORT",
+               "month": "MONTH", "weekday": "DAY_OF_WEEK"}[field]
+        vals = [names[v] if field == "airline_name" else v for v in values]
+        where.append(f"f.{col} in ({', '.join(repr(v) for v in vals)})")
+    src = (f"(select f.*, c.prev_row_id, c.prev_dep_late, c.DEPARTURE_DELAY dep_known, c.DEP_LATE dep_late_c "
+           f"from read_parquet('{config.CLEAN_PARQUET_DIR.as_posix()}/*/*.parquet', hive_partitioning=true) f "
+           f"left join '{(config.DATA_INTERIM / 'chains.parquet').as_posix()}' c using (ROW_ID) where {' and '.join(where)})")
+    causes = {"LATE_AIRCRAFT_DELAY": "Late aircraft", "AIRLINE_DELAY": "Airline", "AIR_SYSTEM_DELAY": "Air system",
+              "WEATHER_DELAY": "Weather", "SECURITY_DELAY": "Security"}
+    ok = "not CANCELLED and not DIVERTED and ARRIVAL_DELAY is not null"
+    r = con.execute(f"""select count(*), count(*) filter (where {ok}), count(*) filter (where {ok} and ARRIVAL_DELAY >= 15),
+        count(*) filter (where CANCELLED), sum(ARRIVAL_DELAY) filter (where {ok} and ARRIVAL_DELAY >= 15),
+        {', '.join(f'sum({c})' for c in causes)},
+        100.0 * count(*) filter (where dep_known is not null and prev_row_id is not null and prev_dep_late and dep_late_c)
+              / nullif(count(*) filter (where dep_known is not null and prev_row_id is not null and prev_dep_late), 0)
+        from {src}""").fetchone()
+    scheduled, measured, delayed, cancelled, late_minutes = r[:5]
+    if not scheduled:
+        return dict.fromkeys(LABELS, "blank")
+    sums = dict(zip(causes.values(), r[5:10]))
+    top = max(sums, key=sums.get)
+    m = metrics.load()["analysis"]
+    k, p = m["routes"]["route_shrink_k"], m["kpis"]["delay_rate"] / 100
+    need = 365 * len(filters.get("month", range(12))) / 12 * len(filters.get("weekday", range(7))) / 7
+    route = con.execute(f"""select ORIGIN_AIRPORT || '-' || DESTINATION_AIRPORT,
+        100 * (count(*) filter (where {ok} and ARRIVAL_DELAY >= 15) + {k} * {p}) / (count(*) filter (where {ok}) + {k}) r
+        from {src} group by 1 having count(*) >= {need} order by r desc limit 1""").fetchone()
+    return {"delay_rate": f"{100 * delayed / measured:.1f}%", "cancel_rate": f"{100 * cancelled / scheduled:.2f}%",
+            "avg_delay": f"{late_minutes / delayed:.0f} min", "cause": f"{top}, {100 * sums[top] / sum(sums.values()):.0f}%",
+            "top_route": f"{route[0]}, {route[1]:.1f}%" if route else "blank", "knock_late": f"{r[10]:.0f}%"}
 
 
 def expected() -> dict:
@@ -84,8 +150,16 @@ def main() -> None:
     exp = expected()
     rows = []
     for key, (view, shown) in SHOWN.items():
-        rows.append({"check": key, "view": view, "shown_in_tableau": shown, "expected": exp[key],
+        filters = "Airline = Hawaiian" if key.startswith("hawaiian") else "none"
+        rows.append({"check": key, "filters": filters, "view": view, "shown_in_tableau": shown, "expected": exp[key],
                      "match": "yes" if shown == exp[key] else "NO", "checked_on": CHECKED_ON})
+    for name, values in FILTERED_SHOWN.items():
+        dash, filters, words = CHECKS[name]
+        exp_f = filtered_expected(filters)
+        for item, shown in values.items():
+            rows.append({"check": f"{name}: {item}", "filters": words, "view": f"{dash}, {LABELS[item]}",
+                         "shown_in_tableau": shown, "expected": exp_f[item],
+                         "match": "yes" if shown == exp_f[item] else "NO", "checked_on": CHECKED_ON})
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

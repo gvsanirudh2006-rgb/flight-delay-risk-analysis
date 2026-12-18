@@ -1,6 +1,6 @@
 # Flight delay risk: what goes wrong, why, and an early warning
 
-**Interactive dashboard (Tableau Public):** not yet published. The workbook is in `tableau/flight_delays_2015.twbx`; the link will be added here once it is published.
+**Interactive dashboard (Tableau Public):** LINK PENDING (not yet published; the workbook is `tableau/flight_delays_2015.twbx`)
 
 Full report: `NL_FlightDelays.pdf`. Walk-through notebook: `NL_FlightDelays.ipynb`.
 Data: US domestic flights, 2015 (5,819,079 scheduled flights).
@@ -19,17 +19,22 @@ delays start.
 - The warning tool, tested once on Nov-Dec 2015 flights it had never seen, flagged 24% of
   flights and caught **36 of every 100 delayed flights**. At that rate it would give
   early warning on about **31,792 delayed flights a month**, which is about
-  **3.2 million passengers a month** at an assumed
-  100 passengers per flight (2.4 to
-  4.8 million at 75 to 150).
+  **2.7 million passengers a month** at
+  86 passengers per flight (2.4 to
+  3.2 million at 75 to 100).
 - The cost: 73 of every 100 warnings are false alarms (about
   83,593 a month).
 - A simple rule (each airline's delay rate at that hour), warning on the same number of flights, caught
   33 of 100. The tool's extra catch is about
-  2,245 delayed flights (about 224,538
+  2,245 delayed flights (about 193,103
   passengers) a month. That gain is real but small.
 
-Assumptions: the data holds no passenger counts, so passengers per flight is assumed; a month is one
+Where 86 comes from: the flight data holds no passenger counts, so this is our own calculation from
+US Bureau of Transportation Statistics totals, [2015 U.S.-Based Airline Traffic Data](https://www.bts.gov/newsroom/2015-us-based-airline-traffic-data):
+696.2 million domestic passengers / (9,526.0 - 1,466.8) thousand domestic flights =
+86.4. It covers all US airlines, not only the 14 in this data. 75 and 100 are assumptions.
+
+Other assumptions: a month is one
 twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in other months.
 
 ## 3. What did you do?
@@ -93,16 +98,16 @@ twelfth of 2015's completed flights; the tool keeps its Nov-Dec catch rate in ot
 
 ## 5. What should someone do about it?
 
-1. **Protect turn times.** Late aircraft is the largest cause and short turns pass delay on. Add buffer to
-   turns under 45 minutes, most of all for evening departures and on the high-risk routes in the dashboard.
-2. **Warn on the day, not only at booking.** The booking-time tool ranks risk but misses most delays. Use the
-   day-of-travel version (inbound aircraft status, two hours ahead) to send alerts; keep the booking-time
-   score for planning and for offering earlier flights.
-3. **Steer travellers with tight connections to morning flights,** where delays are rarest.
-4. **Review the worst airline-month pairs with partners** (Spirit Air Lines, Jun: 47%
-   late) using the adjusted comparison, so airlines are not blamed for their airports or hours.
-5. **Retrain before each season:** the Nov-Dec test months ran later than the tool expected, so recalibrate
-   monthly.
+| Action | Owner | Trigger | Success measure |
+|---|---|---|---|
+| 1. Protect short turns: add buffer to scheduled turns under 45 minutes, evening departures first | Airline partners' schedule planners, with the Operations Analytics Lead | A turn under 45 minutes at 17:00 or later, or on a Top 10 route in the dashboard | Share leaving late when the inbound aircraft is late on those turns (now 87%) |
+| 2. Send day-of-travel alerts, using the two-hour version of the tool | Product Manager | Two hours before departure, when the inbound aircraft is already running late | Delayed flights caught per 100 and false alarms per 100 warnings (booking-time tool now 36 and 73) |
+| 3. Offer an earlier flight at booking, worded as a higher chance of delay, not a forecast | Product Manager | The booking-time tool rates the flight High risk | Delay Rate of travellers who switch, against High-risk flights (now 26%) |
+| 4. Review the worst airline-months with partners, comparing like with like | Airline Partnerships team | An airline's monthly Delay Rate is well above its size- and route-adjusted level | That airline's Delay Rate in the same month next year (Spirit Air Lines, Jun: 47%) |
+| 5. Check and recalibrate the tool before relying on it in a new season | Operations Analytics team | Each month end, or when actual and predicted delay rates drift apart | Gap between predicted and actual Delay Rate for each risk band |
+
+"Now" is the 2015 figure to beat. No target size is given, because this data cannot show how far each
+action would move it; agree targets after a trial.
 
 ## How to run it
 
@@ -136,6 +141,6 @@ python predict.py --airline DL --origin ATL --destination LGA --date 2015-12-18 
 ## Limits
 
 - 2015 only; airline names and networks have changed since.
-- Passenger numbers are assumed, not measured.
+- Passenger numbers are estimated from national totals, not measured on these flights.
 - Delay causes are recorded only for delayed flights, as reported by the airlines.
 - The booking-time tool is honest but weak (AUC 0.63); it ranks risk and should not be read as a yes/no forecast.
