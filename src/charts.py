@@ -193,7 +193,7 @@ def cause_share(a):
             "Weather": "share_weather", "Security": "share_security"}
     d = d.sort_values("share_late_aircraft")
     names = short_airline(d.airline_name, d.months_active)
-    fig, ax = plt.subplots(figsize=(WIDTH, 4.5))
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.75))
     left = np.zeros(len(d))
     for label, col in cols.items():
         ax.barh(names, d[col], left=left, color=CAUSE_COLOURS[label], label=label, edgecolor="white", lw=1)
