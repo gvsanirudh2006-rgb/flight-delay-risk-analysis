@@ -59,6 +59,10 @@ FILTERED_SHOWN = {
                     "top_route": "DFW-HNL, 38.2%"},
     "october_airport": {"delay_rate": "13.2%", "cancel_rate": "0.18%", "avg_delay": "47 min", "cause": "Airline, 38%",
                         "top_route": "ORD-BOI, 31.1%"},
+    "longest_name": {"delay_rate": "19.7%", "cancel_rate": "2.66%", "avg_delay": "63 min", "cause": "Late aircraft, 38%"},
+    "two_months": {"delay_rate": "17.8%", "cancel_rate": "1.36%", "avg_delay": "63 min", "cause": "Late aircraft, 41%",
+                   "knock_late": "66%"},
+    "no_flights": {"delay_rate": "None", "cancel_rate": "None", "avg_delay": "None", "cause": "None", "top_route": "blank"},
 }
 
 LABELS = {"delay_rate": "Delay Rate tile", "cancel_rate": "Cancellation Rate tile", "avg_delay": "Avg minutes late tile",
@@ -95,7 +99,7 @@ def filtered_expected(filters: dict) -> dict:
         from {src}""").fetchone()
     scheduled, measured, delayed, cancelled, late_minutes = r[:5]
     if not scheduled:
-        return dict.fromkeys(LABELS, "blank")
+        return {**dict.fromkeys(LABELS, "None"), "top_route": "blank"}   # Tableau writes "None" in a tile with no data
     sums = dict(zip(causes.values(), r[5:10]))
     top = max(sums, key=sums.get)
     m = metrics.load()["analysis"]
