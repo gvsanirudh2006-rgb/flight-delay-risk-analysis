@@ -313,6 +313,7 @@ def airport_size_adjusted(con) -> dict:
                THEN 'Top 30' ELSE 'Other' END AS size_group FROM flights GROUP BY 1""")
     df = indirect_standardise(con, "(SELECT size_group FROM size_lookup s WHERE s.ORIGIN_AIRPORT = flights.ORIGIN_AIRPORT)",
                               ["AIRLINE", "SCHED_DEP_HOUR", "MONTH"], "airline x departure hour x month")
+    df = df.sort_values("grp", ascending=False)
     _save(df.rename(columns={"grp": "size_group"}), "airport_size_adjusted")
     d = df.set_index("grp")
     return {"top30_adjusted_rate": d.loc["Top 30", "adjusted_rate"], "other_adjusted_rate": d.loc["Other", "adjusted_rate"]}
