@@ -184,8 +184,8 @@ def story(m) -> list:
               f"{' and '.join(MONTHS[x] for x in c['weather_cancel_top2_months'])}. Ten days alone held {c['top10_days_share_of_cancellations']:.0f}% of the year's "
               "cancellations, so cancellations come in bursts while delays are a daily problem.", p("Cancellations: a different problem, led by weather", H2)),
         chart("fig06", f"Late aircraft accounts for {cs['Late aircraft']:.0f}% of recorded delay minutes, the airline itself {cs['Airline']:.0f}%, and air traffic and "
-              f"airport operations {cs['Air system']:.0f}%. Weather is {cs['Weather']:.0f}%, but this covers extreme weather only: the US Bureau of "
-              f'<link href="{c["bts_causes_url"]}" color="#1F5FBF"><u>Transportation Statistics</u></link> counts milder weather under air system.'),
+              f"airport operations {cs['Air system']:.0f}%. Weather ({cs['Weather']:.0f}%) means extreme weather only; "
+              f'<link href="{c["bts_causes_url"]}" color="#1F5FBF"><u>milder weather counts under air system</u></link>.'),
         chart("fig10", f"A late departure usually means a late arrival: only {on_time:.0f}% of flights that left 15 or more minutes late still arrived on "
               f"time. Longer flights win back more minutes, but not enough to be late less often.",
               p("Can a late flight make up time in the air?", H2)),

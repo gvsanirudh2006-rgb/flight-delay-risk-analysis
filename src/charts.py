@@ -193,7 +193,7 @@ def cause_share(a):
             "Weather": "share_weather", "Security": "share_security"}
     d = d.sort_values("share_late_aircraft")
     names = short_airline(d.airline_name, d.months_active)
-    fig, ax = plt.subplots(figsize=(WIDTH, 4.75))
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.6))
     left = np.zeros(len(d))
     for label, col in cols.items():
         ax.barh(names, d[col], left=left, color=CAUSE_COLOURS[label], label=label, edgecolor="white", lw=1)
@@ -204,7 +204,7 @@ def cause_share(a):
     k = a["kpis"]
     _title(fig, f"Late aircraft is the largest delay cause: {_pct(k['cause_share']['Late aircraft'])} of minutes overall",
            "Delay Cause Share by airline (weather is undercounted: see BTS note in text)")
-    _save(fig, "fig06_cause_share_by_airline", top_in=0.8)
+    _save(fig, "fig06_cause_share_by_airline", top_in=0.65)
 
 
 def cancellations_by_month(a):
