@@ -34,7 +34,7 @@ DATA_SOURCE_URL = (
 # Public links. Filled in only after publishing; the final check fails while
 # either still says LINK PENDING.
 LINK_PENDING = "LINK PENDING"
-TABLEAU_URL = LINK_PENDING
+TABLEAU_URL = "https://public.tableau.com/views/flight_delays_2015/Overview"
 GITHUB_URL = LINK_PENDING
 
 # ---------------------------------------------------------------- definitions

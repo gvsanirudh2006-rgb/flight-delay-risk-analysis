@@ -272,6 +272,7 @@ say(actions_markdown(m))
 - The booking-time tool ranks risk. Most of its warnings are false alarms, so it should inform, not decide.
 - Delay causes are reported by the airlines, and only for late flights.
 - The patterns are links in the records, not proof that changing one thing would remove the delay."""),
+        md(f"### The dashboard\n\nThe same measures, with filters and a five-point story: {config.TABLEAU_URL}"),
     ]
 
 

@@ -1,6 +1,6 @@
 # Flight delay risk: what goes wrong, why, and an early warning
 
-**Interactive dashboard (Tableau Public):** LINK PENDING (not yet published; the workbook is `tableau/flight_delays_2015.twbx`)
+**Interactive dashboard (Tableau Public):** https://public.tableau.com/views/flight_delays_2015/Overview
 
 Full report: `NL_FlightDelays.pdf`. Walk-through notebook: `NL_FlightDelays.ipynb`.
 Data: US domestic flights, 2015 (5,819,079 scheduled flights).
