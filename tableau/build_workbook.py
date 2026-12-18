@@ -743,8 +743,13 @@ def filter_zone(sheet, ci, x, y, w, h) -> str:
             f"values='database' {px(x, y, w, h)}>{zone_style(margin=2)}</zone>")
 
 
-def side_panel(sheet, click=None, blank="Groups under 100 completed flights are left out.") -> str:
-    """Right column: filters, how to click to filter, and how to reset."""
+def side_panel(dash, click=None, blank="Groups under 100 completed flights are left out.") -> str:
+    """Right column: filters, how to click to filter, and how to reset.
+
+    The lists belong to a tile, not a chart: charts leave out small groups, and Tableau Public
+    then shows those groups unticked ("Multiple values") before anyone has filtered.
+    """
+    sheet = kpi_name("Delay Rate", dash)
     x = W - MARGIN - SIDE
     y = KPI_Y
     out = [text_zone(run("Filters", 10, True, INK), x, y, SIDE, 32)]
@@ -771,7 +776,7 @@ def kpi_row(dash) -> str:
     width = (W - 2 * MARGIN - SIDE - GAP - 3 * GAP) / 4
     names = [kpi_name(x, dash) for x in ("Delay Rate", "Cancellation Rate", "Average Delay", "Largest Cause")]
     return "\n".join(sheet_zone(n, MARGIN + i * (width + GAP), KPI_Y, width, KPI_H, title=True,
-                                background="#FAFAFA", border=True) for i, n in enumerate(names))
+                                border=True) for i, n in enumerate(names))
 
 
 
@@ -796,7 +801,7 @@ def dashboards(m) -> list:
         sheet_zone("Delay map", MARGIN, low_y, 340, low_h),
         sheet_zone("High-risk routes", MARGIN + 340 + GAP, low_y, 276, low_h),
         sheet_zone("High-risk flights", MARGIN + 340 + 276 + 2 * GAP, low_y, main_w - 340 - 276 - 2 * GAP, low_h),
-        side_panel("Delay map", "Click an airport on the map.",
+        side_panel("Overview", "Click an airport on the map.",
                    "Left out: airports under 100 flights, routes under about one a day."),
     ])
     d2 = "\n".join([
@@ -808,7 +813,7 @@ def dashboards(m) -> list:
                     layout="horz"),
         sheet_zone("Causes by airline", MARGIN + 600 + GAP, MAIN_Y, main_w - 600 - GAP, H - MARGIN - MAIN_Y - 100),
         text_zone(cause_key(), MARGIN + 600 + GAP, H - MARGIN - 96, main_w - 600 - GAP, 96),
-        side_panel("Airline by month", "Click an airline in either chart."),
+        side_panel("Airlines and causes", "Click an airline in either chart."),
     ])
     half = (main_w - GAP) / 2
     d3 = "\n".join([
@@ -819,7 +824,7 @@ def dashboards(m) -> list:
         sheet_zone("Weekday by hour", MARGIN, MAIN_Y, main_w, 262),
         sheet_zone("Knock-on", MARGIN, MAIN_Y + 262 + GAP, half, H - MARGIN - (MAIN_Y + 262 + GAP)),
         sheet_zone("Model warning levels", MARGIN + half + GAP, MAIN_Y + 262 + GAP, half, H - MARGIN - (MAIN_Y + 262 + GAP)),
-        side_panel("Weekday by hour"),
+        side_panel("When delays build"),
     ])
     mm = m["model"]
     note_w = 330

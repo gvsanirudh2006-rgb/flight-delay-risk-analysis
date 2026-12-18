@@ -59,4 +59,4 @@ settings menu to delete it (menu names can change; check on the site). The link 
 
 - Desktop Tableau on a high-DPI screen draws text larger relative to the layout. The layout was checked at
   that scale; on the website the dashboards scale to the browser window.
-- There are no click-to-filter actions; use the filter cards.
+- Click an airport on the Overview map, or an airline on "Airlines and causes", to filter that dashboard; click it again to clear.
